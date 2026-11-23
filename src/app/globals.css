@@ -1,26 +1,169 @@
 @import "tailwindcss";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
-}
-
+/*
+ * Palette from the hospital logo (public/images/logo-title1.webp): mostly orange, white,
+ * off-white and grey, with five small coloured dots.
+ *   brand-*  orange cradle arc. brand-500 = exact logo orange #f28c1c (fills/accents).
+ *            brand-600/700 are darker versions of the same hue so white text passes WCAG AA.
+ *   cream-*  warm off-white backgrounds (replaces the old blue/mint tints).
+ *   leaf-*   kept as an alias of the warm neutral scale so old class names stay on-palette.
+ *   ink-*    logo grey ring, used for text.
+ *   dot-*    the five logo dots, used only as small accents.
+ */
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --color-background: #ffffff;
+  --color-foreground: #2b2b2b;
+
+  --color-brand-50: #fff7ee;
+  --color-brand-100: #ffecd6;
+  --color-brand-200: #ffd6a8;
+  --color-brand-300: #fbb867;
+  --color-brand-400: #f6a043;
+  --color-brand-500: #f28c1c;
+  --color-brand-600: #b85600; /* white text 4.8:1 */
+  --color-brand-700: #a34d00; /* 5.8:1 */
+  --color-brand-800: #873f00;
+  --color-brand-900: #5c2b00;
+
+  --color-cream-50: #fffcf7;
+  --color-cream-100: #fbf6ee;
+  --color-cream-200: #f3ebde;
+  --color-cream-300: #e6dccb;
+
+  /* Warm neutrals in place of the old mint, so every existing "leaf" class follows the logo */
+  --color-leaf-50: #fbf6ee;
+  --color-leaf-100: #f3ebde;
+  --color-leaf-200: #e6dccb;
+  --color-leaf-400: #8a8a8a;
+  --color-leaf-600: #a34d00; /* eyebrow/label text: logo orange family, 5.8:1 */
+
+  --color-dot-red: #e32b26;
+  --color-dot-orange: #f28c1c;
+  --color-dot-green: #1f9a52;
+  --color-dot-purple: #8a4bbd;
+  --color-dot-blue: #2f7fcf;
+
+  --color-peach-100: #ffe7d6;
+  --color-sun-100: #fff3c9;
+
+  /* Logo grey ring as the neutral text scale */
+  --color-ink-900: #2b2b2b;
+  --color-ink-800: #3a3a3a;
+  --color-ink-700: #4a4a4a;
+  --color-ink-500: #6b6b6b;
+  --color-ink-300: #b5b5b5;
+  --color-ink-100: #ececec;
+
+  --font-sans: var(--font-body);
+  --font-display: var(--font-heading);
+  --shadow-soft: 0 14px 40px -14px rgba(184, 86, 0, 0.35);
+  --shadow-card: 0 4px 24px -10px rgba(43, 43, 43, 0.16);
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+html {
+  scroll-behavior: smooth;
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  background: var(--color-cream-50);
+  color: var(--color-foreground);
+  font-family: var(--font-body), system-ui, sans-serif;
+}
+
+h1,
+h2,
+h3,
+h4 {
+  font-family: var(--font-heading), system-ui, sans-serif;
+  color: var(--color-ink-900);
+}
+
+:focus-visible {
+  outline: 3px solid var(--color-brand-600);
+  outline-offset: 3px;
+  border-radius: 6px;
+}
+
+/* Shared inner-page hero: warm off-white with a soft orange crescent, like the logo's arc. */
+.hero-surface {
+  position: relative;
+  overflow: hidden;
+  background-color: var(--color-cream-100);
+  background-image: radial-gradient(circle at 92% 8%, rgba(242, 140, 28, 0.2) 0 18rem, transparent 18rem),
+    radial-gradient(circle at 98% 0%, var(--color-cream-100) 0 15rem, transparent 15rem);
+  border-bottom: 1px solid var(--color-cream-200);
+}
+
+.glass {
+  background: rgba(255, 255, 255, 0.7);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border: 1px solid rgba(255, 255, 255, 0.8);
+}
+
+.page-loader {
+  position: fixed;
+  inset: 0;
+  z-index: 200;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: #fff;
+  pointer-events: none;
+  animation: loader-out 0.45s ease 0.35s forwards;
+}
+@keyframes loader-out {
+  to {
+    opacity: 0;
+    visibility: hidden;
+  }
+}
+
+/* Route transition: a short fade/slide applied by app/template.tsx on every navigation. */
+.page-enter {
+  animation: page-in 0.45s ease both;
+}
+@keyframes page-in {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+}
+
+/* Gallery lightbox: each photo eases in from a slight zoom. */
+@keyframes gallery-zoom-in {
+  from {
+    opacity: 0;
+    transform: scale(0.94);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .page-loader {
+    display: none;
+  }
+  .page-enter {
+    animation: none;
+  }
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+/* Five logo dots, used as a small brand divider */
+.logo-dots {
+  display: inline-flex;
+  gap: 6px;
+}
+.logo-dots > span {
+  width: 8px;
+  height: 8px;
+  border-radius: 9999px;
 }

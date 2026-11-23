@@ -39,3 +39,8 @@ yarn-error.log*
 # typescript
 *.tsbuildinfo
 next-env.d.ts
+
+# QA artefacts
+qa-report.txt
+interactions-report.txt
+palette-report.txt
