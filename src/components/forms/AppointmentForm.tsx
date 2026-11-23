@@ -3,7 +3,7 @@
 import { useEffect } from "react";
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
-import { appointmentSchema, type AppointmentInput } from "@/lib/validators";
+import { appointmentSchema, formatPhoneInput, type AppointmentInput } from "@/lib/validators";
 import { useSearchParams } from "next/navigation";
 import { bookableDoctors, doctors, getDoctor } from "@/data/doctors";
 import { specialities } from "@/data/specialities";
@@ -67,7 +67,22 @@ export function AppointmentForm() {
           <input id="parentName" autoComplete="name" className={inputClass} aria-invalid={!!errors.parentName} aria-describedby={err("parentName")} {...register("parentName")} />
         </Field>
         <Field id="phone" label="Phone number" required error={errors.phone?.message}>
-          <input id="phone" type="tel" inputMode="tel" autoComplete="tel" className={inputClass} aria-invalid={!!errors.phone} aria-describedby={err("phone")} {...register("phone")} />
+          <input
+            id="phone"
+            type="tel"
+            inputMode="tel"
+            autoComplete="tel"
+            maxLength={16}
+            placeholder="+91 99047 11711"
+            className={inputClass}
+            aria-invalid={!!errors.phone}
+            aria-describedby={err("phone")}
+            {...register("phone", {
+              onChange: (e) => {
+                e.target.value = formatPhoneInput(e.target.value);
+              },
+            })}
+          />
         </Field>
         <div className="sm:col-span-2">
           <Field id="email" label="Email (optional)" error={errors.email?.message}>

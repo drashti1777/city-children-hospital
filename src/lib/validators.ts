@@ -1,9 +1,39 @@
 import { z } from "zod";
 
+export function formatPhoneInput(val: string): string {
+  const hasPlus = val.startsWith("+");
+  const clean = val.replace(/[^0-9\s-]/g, "");
+  const maxDigits = hasPlus ? 12 : 10;
+  let digitCount = 0;
+  let result = "";
+  for (const ch of clean) {
+    if (/\d/.test(ch)) {
+      if (digitCount < maxDigits) {
+        digitCount++;
+        result += ch;
+      }
+    } else {
+      if (digitCount < maxDigits && digitCount > 0) {
+        result += ch;
+      }
+    }
+  }
+  return hasPlus ? "+" + result : result;
+}
+
 const phone = z
   .string()
   .trim()
-  .regex(/^\+?[\d\s-]{8,16}$/, "Enter a valid phone number");
+  .min(1, "Phone number is required")
+  .refine(
+    (val) => {
+      const cleaned = val.replace(/[\s-]/g, "");
+      return /^(?:\+91)?[0-9]{10}$/.test(cleaned);
+    },
+    {
+      message: "Enter a valid 10-digit phone number",
+    },
+  );
 
 /** Accepts today onward. The 36h slack avoids rejecting "today" because of server/client timezone differences. */
 const futureDate = z

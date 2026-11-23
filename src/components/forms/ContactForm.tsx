@@ -2,7 +2,7 @@
 
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
-import { contactSchema, type ContactInput } from "@/lib/validators";
+import { contactSchema, formatPhoneInput, type ContactInput } from "@/lib/validators";
 import { Field, inputClass } from "./Field";
 import { useSubmit } from "./useSubmit";
 
@@ -38,7 +38,22 @@ export function ContactForm({ defaultSubject = "", submitLabel = "Send Message" 
           <input id="parentName" autoComplete="name" className={inputClass} aria-invalid={!!errors.parentName} aria-describedby={err("parentName")} {...register("parentName")} />
         </Field>
         <Field id="phone" label="Phone number" required error={errors.phone?.message}>
-          <input id="phone" type="tel" inputMode="tel" autoComplete="tel" className={inputClass} aria-invalid={!!errors.phone} aria-describedby={err("phone")} {...register("phone")} />
+          <input
+            id="phone"
+            type="tel"
+            inputMode="tel"
+            autoComplete="tel"
+            maxLength={16}
+            placeholder="+91 99047 11711"
+            className={inputClass}
+            aria-invalid={!!errors.phone}
+            aria-describedby={err("phone")}
+            {...register("phone", {
+              onChange: (e) => {
+                e.target.value = formatPhoneInput(e.target.value);
+              },
+            })}
+          />
         </Field>
       </div>
       <Field id="email" label="Email" required error={errors.email?.message}>
