@@ -5,8 +5,8 @@ import { LogoDots } from "./LogoDots";
 
 export function AppointmentCTA() {
   return (
-    <section className="mx-auto mt-20 max-w-none lg:px-16 2xl:px-24 px-5">
-      <div className="relative overflow-hidden rounded-[2rem] bg-brand-600 p-8 text-white md:p-12">
+    <section className="site-container mt-14">
+      <div className="relative overflow-hidden rounded-[2.25rem] bg-brand-600 p-8 text-white shadow-luxe md:p-14">
         <svg aria-hidden viewBox="0 0 400 400" className="pointer-events-none absolute -right-20 -top-24 h-96 w-96 text-brand-500/60">
           <path d="M80 50a170 170 0 1 0 250 220a140 140 0 1 1-250-220z" fill="currentColor" />
         </svg>

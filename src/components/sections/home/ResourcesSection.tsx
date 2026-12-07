@@ -4,7 +4,7 @@ import { SectionHeading } from "@/components/ui/SectionHeading";
 
 export function ResourcesSection({ items }: { items: Article[] }) {
   return (
-    <section className="mx-auto max-w-none lg:px-16 2xl:px-24 px-5 py-20">
+    <section className="mx-auto max-w-none lg:px-16 2xl:px-24 px-5 py-14">
       <SectionHeading eyebrow="Health resources" title="Child healthcare articles and tips" />
       <ul className="mt-10 grid gap-5 md:grid-cols-3">
         {items.map((a) => (

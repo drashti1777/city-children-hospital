@@ -1,41 +1,41 @@
 @import "tailwindcss";
 
 /*
- * Palette from the hospital logo (public/images/logo-title1.webp): mostly orange, white,
- * off-white and grey, with five small coloured dots.
+ * Palette from the hospital logo (public/images/logo-title1.webp): warm golden-orange cradle,
+ * ivory/cream warmth, deep espresso-charcoal ring, and five playful pediatric dots.
  *   brand-*  orange cradle arc. brand-500 = exact logo orange #f28c1c (fills/accents).
  *            brand-600/700 are darker versions of the same hue so white text passes WCAG AA.
- *   cream-*  warm off-white backgrounds (replaces the old blue/mint tints).
- *   leaf-*   kept as an alias of the warm neutral scale so old class names stay on-palette.
- *   ink-*    logo grey ring, used for text.
- *   dot-*    the five logo dots, used only as small accents.
+ *   cream-*  warm ivory/champagne backgrounds.
+ *   leaf-*   kept as an alias of the warm neutral scale so existing class names stay on-palette.
+ *   ink-*    warm charcoal ring scale, used for crisp editorial text and dark sections.
+ *   dot-*    the five logo dots, used only as small playful accents.
  */
 @theme inline {
   --color-background: #ffffff;
-  --color-foreground: #2b2b2b;
+  --color-foreground: #1f1c18;
 
-  --color-brand-50: #fff7ee;
-  --color-brand-100: #ffecd6;
-  --color-brand-200: #ffd6a8;
-  --color-brand-300: #fbb867;
-  --color-brand-400: #f6a043;
+  --color-brand-50: #fff8ef;
+  --color-brand-100: #ffedd6;
+  --color-brand-200: #ffd7aa;
+  --color-brand-300: #faba6d;
+  --color-brand-400: #f59d35;
   --color-brand-500: #f28c1c;
   --color-brand-600: #b85600; /* white text 4.8:1 */
-  --color-brand-700: #a34d00; /* 5.8:1 */
-  --color-brand-800: #873f00;
-  --color-brand-900: #5c2b00;
+  --color-brand-700: #994500; /* 6.3:1 */
+  --color-brand-800: #7d3800;
+  --color-brand-900: #592700;
 
   --color-cream-50: #fffcf7;
-  --color-cream-100: #fbf6ee;
-  --color-cream-200: #f3ebde;
-  --color-cream-300: #e6dccb;
+  --color-cream-100: #faf4ea;
+  --color-cream-200: #f1e7d7;
+  --color-cream-300: #e3d5bf;
 
   /* Warm neutrals in place of the old mint, so every existing "leaf" class follows the logo */
-  --color-leaf-50: #fbf6ee;
-  --color-leaf-100: #f3ebde;
-  --color-leaf-200: #e6dccb;
-  --color-leaf-400: #8a8a8a;
-  --color-leaf-600: #a34d00; /* eyebrow/label text: logo orange family, 5.8:1 */
+  --color-leaf-50: #faf4ea;
+  --color-leaf-100: #f1e7d7;
+  --color-leaf-200: #e3d5bf;
+  --color-leaf-400: #8a8177;
+  --color-leaf-600: #994500;
 
   --color-dot-red: #e32b26;
   --color-dot-orange: #f28c1c;
@@ -46,18 +46,20 @@
   --color-peach-100: #ffe7d6;
   --color-sun-100: #fff3c9;
 
-  /* Logo grey ring as the neutral text scale */
-  --color-ink-900: #2b2b2b;
-  --color-ink-800: #3a3a3a;
-  --color-ink-700: #4a4a4a;
-  --color-ink-500: #6b6b6b;
-  --color-ink-300: #b5b5b5;
-  --color-ink-100: #ececec;
+  /* Warm espresso-charcoal scale derived from the logo grey ring */
+  --color-ink-900: #1f1c18;
+  --color-ink-800: #332f29;
+  --color-ink-700: #4c463e;
+  --color-ink-500: #6d655b;
+  --color-ink-300: #b8b0a4;
+  --color-ink-100: #ece7df;
 
   --font-sans: var(--font-body);
-  --font-display: var(--font-heading);
-  --shadow-soft: 0 14px 40px -14px rgba(184, 86, 0, 0.35);
-  --shadow-card: 0 4px 24px -10px rgba(43, 43, 43, 0.16);
+  --font-display: var(--font-body);
+  --font-serif: var(--font-editorial);
+  --shadow-soft: 0 18px 42px -14px rgba(184, 86, 0, 0.28);
+  --shadow-card: 0 8px 30px -12px rgba(31, 28, 24, 0.12);
+  --shadow-luxe: 0 24px 60px -18px rgba(31, 28, 24, 0.16);
 }
 
 html {
@@ -68,14 +70,81 @@ body {
   background: var(--color-cream-50);
   color: var(--color-foreground);
   font-family: var(--font-body), system-ui, sans-serif;
+  line-height: 1.6;
+  font-feature-settings: "cv02", "cv03", "cv04", "cv11";
 }
 
 h1,
-h2,
+h2 {
+  font-family: var(--font-editorial), var(--font-body), Georgia, serif;
+  color: var(--color-ink-900);
+  letter-spacing: -0.02em;
+}
+
 h3,
 h4 {
-  font-family: var(--font-heading), system-ui, sans-serif;
+  font-family: var(--font-body), system-ui, sans-serif;
   color: var(--color-ink-900);
+  letter-spacing: -0.015em;
+}
+
+/* Shared container: keeps left and right margins crisp and aligned across every section */
+.site-container {
+  width: 100%;
+  max-width: 1800px;
+  margin-inline: auto;
+  padding-inline: 1.25rem;
+}
+
+@media (min-width: 640px) {
+  .site-container {
+    padding-inline: 2rem;
+  }
+}
+
+@media (min-width: 1024px) {
+  .site-container {
+    padding-inline: 3rem;
+  }
+}
+
+@media (min-width: 1536px) {
+  .site-container {
+    padding-inline: 4rem;
+  }
+}
+
+/* Decorative motion helpers */
+@keyframes float-y {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-12px); }
+}
+@keyframes float-y-slow {
+  0%, 100% { transform: translateY(0) rotate(0deg); }
+  50% { transform: translateY(10px) rotate(2deg); }
+}
+@keyframes shimmer-text {
+  to { background-position: 200% center; }
+}
+@keyframes ring-pulse {
+  0% { transform: scale(0.9); opacity: 0.55; }
+  100% { transform: scale(1.5); opacity: 0; }
+}
+@keyframes ken-burns {
+  from { transform: scale(1); }
+  to { transform: scale(1.08); }
+}
+.animate-float { animation: float-y 5s ease-in-out infinite; }
+.animate-float-slow { animation: float-y-slow 7s ease-in-out infinite; }
+.animate-ring { animation: ring-pulse 2.6s ease-out infinite; }
+.animate-kenburns { animation: ken-burns 14s ease-in-out infinite alternate; }
+.text-shimmer {
+  background: linear-gradient(90deg, #b85600, #f28c1c, #faba6d, #f28c1c, #b85600);
+  background-size: 200% auto;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  animation: shimmer-text 4s linear infinite;
 }
 
 :focus-visible {
@@ -166,4 +235,94 @@ h4 {
   width: 8px;
   height: 8px;
   border-radius: 9999px;
+}
+
+/* Blob drift */
+@keyframes blob-a {
+  0%, 100% { transform: translate(0, 0) scale(1); }
+  50% { transform: translate(40px, -30px) scale(1.12); }
+}
+@keyframes blob-b {
+  0%, 100% { transform: translate(0, 0) scale(1.05); }
+  50% { transform: translate(-36px, 34px) scale(0.92); }
+}
+.blob-a { animation: blob-a 16s ease-in-out infinite; }
+.blob-b { animation: blob-b 20s ease-in-out infinite; }
+
+/* Custom cursor states (desktop with a fine pointer only) */
+.custom-cursor[data-state="hover"] {
+  width: 3.25rem;
+  height: 3.25rem;
+  background-color: rgba(242, 140, 28, 0.18);
+}
+.custom-cursor[data-state="label"] {
+  width: 5rem;
+  height: 5rem;
+  background-color: var(--color-brand-600);
+  border-color: var(--color-brand-600);
+}
+@media (hover: hover) and (pointer: fine) {
+  [data-magnetic] {
+    transition: transform 0.25s ease-out;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .blob-a,
+  .blob-b {
+    animation: none;
+  }
+}
+
+/* Scroll story: text swaps in when the stage changes */
+@keyframes story-in {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+    filter: blur(8px);
+  }
+}
+.story-in {
+  animation: story-in 0.6s ease both;
+}
+@media (prefers-reduced-motion: reduce) {
+  .story-in {
+    animation: none;
+  }
+}
+
+/* Services marquee */
+@keyframes marquee {
+  to { transform: translateX(-50%); }
+}
+.marquee { animation: marquee 38s linear infinite; }
+.group:hover .marquee { animation-play-state: paused; }
+/* The marquee is slow and pauses on hover, so it stays on even when the global reduced-motion rule
+   above shortens every animation. */
+@media (prefers-reduced-motion: reduce) {
+  .marquee {
+    animation-duration: 60s !important;
+    animation-iteration-count: infinite !important;
+  }
+}
+
+/* Lenis recommended styles */
+html.lenis, html.lenis body { height: auto; }
+.lenis.lenis-smooth { scroll-behavior: auto !important; }
+.lenis.lenis-stopped { overflow: hidden; }
+
+/* Footer */
+@keyframes footer-wave {
+  to { transform: translateX(-50%); }
+}
+.footer-wave { animation: footer-wave 14s linear infinite; }
+.footer-watermark {
+  color: transparent;
+  -webkit-text-stroke: 1.5px rgba(255, 255, 255, 0.22);
+  transition: -webkit-text-stroke-color 0.4s;
+}
+.footer-watermark:hover {
+  -webkit-text-stroke-color: var(--color-brand-400);
+}
+@media (prefers-reduced-motion: reduce) {
+  .footer-wave { animation: none; }
 }

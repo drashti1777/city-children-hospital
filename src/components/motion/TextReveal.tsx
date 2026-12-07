@@ -12,7 +12,10 @@ type Props = {
   onLoad?: boolean;
 };
 
-/** Word-by-word reveal. Words stay in the DOM as plain text, so SEO and screen readers are unaffected. */
+/**
+ * Letter-by-letter blur-in reveal (Framer style). Text stays in the DOM as plain text, and the
+ * aria-label keeps it readable for screen readers. Only opacity, blur and transform are animated.
+ */
 export function TextReveal({ text, as: Tag = "h2", className, onLoad }: Props) {
   const ref = useRef<HTMLElement>(null);
 
@@ -23,12 +26,13 @@ export function TextReveal({ text, as: Tag = "h2", className, onLoad }: Props) {
       const { gsap } = getGsap();
       const mm = gsap.matchMedia();
       mm.add("(prefers-reduced-motion: no-preference)", () => {
-        gsap.from(el.querySelectorAll("[data-w]"), {
-          yPercent: 110,
+        gsap.from(el.querySelectorAll("[data-c]"), {
           opacity: 0,
-          duration: 0.8,
-          ease: "power3.out",
-          stagger: 0.06,
+          y: 18,
+          filter: "blur(10px)",
+          duration: 0.7,
+          ease: "power2.out",
+          stagger: 0.025,
           ...(onLoad
             ? { delay: 0.2 }
             : { scrollTrigger: { trigger: el, start: "top 88%", once: true } }),
@@ -39,11 +43,15 @@ export function TextReveal({ text, as: Tag = "h2", className, onLoad }: Props) {
   );
 
   return (
-    <Tag ref={ref} className={className}>
-      {text.split(" ").map((w, i) => (
-        <span key={i} className="inline-block overflow-hidden align-bottom">
-          <span data-w className="inline-block">{w}</span>
-          {"\u00A0"}
+    <Tag ref={ref} className={className} aria-label={text}>
+      {text.split(" ").map((word, wi, arr) => (
+        <span key={wi} aria-hidden className="inline-block whitespace-nowrap">
+          {Array.from(word).map((ch, ci) => (
+            <span key={ci} data-c className="inline-block will-change-[filter,transform,opacity]">
+              {ch}
+            </span>
+          ))}
+          {wi < arr.length - 1 ? "\u00A0" : null}
         </span>
       ))}
     </Tag>

@@ -1,5 +1,5 @@
 import type { Metadata, Viewport } from "next";
-import { Nunito, Inter } from "next/font/google";
+import { Fraunces, Plus_Jakarta_Sans } from "next/font/google";
 import "./globals.css";
 import { site } from "@/data/site";
 import { Header } from "@/components/layout/Header";
@@ -7,9 +7,22 @@ import { Footer } from "@/components/layout/Footer";
 import { FloatingWhatsApp } from "@/components/layout/FloatingWhatsApp";
 import { BackToTop } from "@/components/layout/BackToTop";
 import { PageLoader } from "@/components/layout/PageLoader";
+import { Blobs } from "@/components/ui/Blobs";
+import { SmoothScroll } from "@/components/layout/SmoothScroll";
+import { ScrollProgress } from "@/components/layout/ScrollProgress";
+import { CustomCursor } from "@/components/ui/CustomCursor";
 
-const heading = Nunito({ variable: "--font-heading", subsets: ["latin"], display: "swap" });
-const body = Inter({ variable: "--font-body", subsets: ["latin"], display: "swap" });
+const editorial = Fraunces({
+  variable: "--font-editorial",
+  subsets: ["latin"],
+  style: ["normal", "italic"],
+  display: "swap",
+});
+const jakarta = Plus_Jakarta_Sans({
+  variable: "--font-body",
+  subsets: ["latin"],
+  display: "swap",
+});
 
 export const metadata: Metadata = {
   metadataBase: new URL(site.url),
@@ -49,7 +62,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
     },
   };
   return (
-    <html lang="en" className={`${heading.variable} ${body.variable} antialiased`}>
+    <html lang="en" className={`${editorial.variable} ${jakarta.variable} antialiased`}>
       <body className="flex min-h-screen flex-col">
         <script
           type="application/ld+json"
@@ -62,6 +75,10 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
           Skip to content
         </a>
         <PageLoader />
+        <SmoothScroll />
+        <ScrollProgress />
+        <Blobs />
+        <CustomCursor />
         <Header />
         <main id="main" className="flex-1">
           {children}

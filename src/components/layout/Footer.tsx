@@ -2,6 +2,8 @@ import Link from "next/link";
 import Image from "next/image";
 import { Mail, MapPin, Phone, Siren } from "lucide-react";
 import { site } from "@/data/site";
+import { Reveal } from "@/components/motion/Reveal";
+import { TextReveal } from "@/components/motion/TextReveal";
 
 const links = [
   { label: "Home", href: "/" },
@@ -17,18 +19,33 @@ const links = [
 const socialStyle: Record<string, { short: string; bg: string }> = {
   Facebook: { short: "f", bg: "bg-[#3b5998]" },
   "X (Twitter)": { short: "X", bg: "bg-[#1da1f2]" },
-  Instagram: { short: "ig", bg: "bg-[#e1306c]" },
+  Instagram: { short: "ig", bg: "bg-[#c1275b]" },
   LinkedIn: { short: "in", bg: "bg-[#0a66c2]" },
   YouTube: { short: "▶", bg: "bg-[#cc0000]" },
-  WhatsApp: { short: "wa", bg: "bg-[#25d366]" },
+  WhatsApp: { short: "wa", bg: "bg-[#15803d]" },
 };
 
 const socials = [...site.social, { label: "WhatsApp", href: site.whatsapp.href }];
 
 export function Footer() {
   return (
-    <footer className="mt-24 bg-ink-900 text-ink-100 [&_h2]:!text-white">
-      <div className="mx-auto grid max-w-none gap-10 px-5 py-14 sm:grid-cols-2 lg:grid-cols-12 lg:gap-12 lg:px-16 2xl:px-24">
+    <footer className="relative mt-24 bg-ink-900 text-ink-100 [&_h2]:!text-white">
+      {/* Animated wave edge */}
+      <div aria-hidden className="pointer-events-none absolute inset-x-0 -top-[39px] h-10 overflow-hidden leading-[0]">
+        <svg viewBox="0 0 2880 40" preserveAspectRatio="none" className="footer-wave h-full w-[200%]">
+          <path fill="#1f1c18" d="M0 40V20C120 0 240 0 360 14s240 24 360 10 240-24 360-10 240 24 360 10V40zM1440 40V20c120-20 240-20 360-6s240 24 360 10 240-24 360-10 240 24 360 10V40z" />
+        </svg>
+      </div>
+      {/* Floating logo dots and glows */}
+      <div aria-hidden className="pointer-events-none absolute inset-0 overflow-hidden">
+        <span className="blob-a absolute -left-24 top-10 h-72 w-72 rounded-full bg-brand-500/15 blur-3xl" />
+        <span className="blob-b absolute -right-20 bottom-24 h-80 w-80 rounded-full bg-dot-purple/15 blur-3xl" />
+        <span className="animate-float absolute left-[8%] top-[18%] h-3 w-3 rounded-full bg-dot-red" />
+        <span className="animate-float-slow absolute left-[46%] top-[10%] h-2.5 w-2.5 rounded-full bg-dot-green" />
+        <span className="animate-float absolute right-[12%] top-[22%] h-3.5 w-3.5 rounded-full bg-dot-blue" />
+        <span className="animate-float-slow absolute right-[34%] top-[60%] h-2.5 w-2.5 rounded-full bg-dot-orange" />
+      </div>
+      <Reveal stagger className="site-container relative grid gap-10 py-16 sm:grid-cols-2 lg:grid-cols-12 lg:gap-12">
         <div className="lg:col-span-2">
           <Image src="/images/logo-title3.webp" alt={site.name} width={144} height={144} unoptimized className="h-28 w-28 max-w-none rounded-md" />
         </div>
@@ -58,9 +75,16 @@ export function Footer() {
           <h2 className="sr-only">Scan to visit our website</h2>
           <Image src="/images/qr-code.svg" alt={`QR code for ${site.url}`} width={120} height={120} unoptimized className="h-auto w-32 rounded-lg bg-white p-2" />
         </div>
+      </Reveal>
+      <div aria-hidden={false} className="site-container relative overflow-hidden pb-6 text-center">
+        <TextReveal
+          as="p"
+          text="CITY CHILDREN"
+          className="footer-watermark select-none text-[clamp(3rem,13vw,11rem)] font-extrabold leading-none tracking-tight"
+        />
       </div>
-      <div className="border-t border-white/10">
-        <div className="mx-auto flex max-w-none lg:px-16 2xl:px-24 flex-wrap items-center justify-between gap-4 px-5 py-5 text-sm text-ink-300">
+      <div className="relative border-t border-white/10">
+        <div className="site-container flex flex-wrap items-center justify-between gap-4 py-5 text-sm text-ink-300">
           <p>
             © All Rights Reserved By City Children And Neonatal Hospital, 2026 |{" "}
             <a
