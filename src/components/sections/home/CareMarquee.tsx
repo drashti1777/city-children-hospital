@@ -24,5 +24,13 @@ export function CareMarquee() {
       ))}
     </ul>
   );
-  
+
+  return (
+    <div className="group overflow-hidden border-y border-cream-200 bg-white py-4">
+      <div className="marquee flex w-max">
+        {row(false)}
+        {row(true)}
+      </div>
+    </div>
+  );
 }

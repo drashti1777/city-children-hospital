@@ -1,6 +1,6 @@
 import Link from "next/link";
 import Image from "next/image";
-import { Mail, MapPin, Phone, Siren } from "lucide-react";
+import { ArrowUpRight, Mail, MapPin, Phone, Siren } from "lucide-react";
 import { site } from "@/data/site";
 import { Reveal } from "@/components/motion/Reveal";
 import { TextReveal } from "@/components/motion/TextReveal";
@@ -45,6 +45,27 @@ export function Footer() {
         <span className="animate-float absolute right-[12%] top-[22%] h-3.5 w-3.5 rounded-full bg-dot-blue" />
         <span className="animate-float-slow absolute right-[34%] top-[60%] h-2.5 w-2.5 rounded-full bg-dot-orange" />
       </div>
+      {/* Call-to-action strip */}
+      <div className="site-container relative pt-14">
+        <Reveal className="footer-cta relative flex flex-wrap items-center justify-between gap-6 overflow-hidden rounded-[2rem] px-7 py-8 sm:px-10">
+          <span aria-hidden className="footer-cta-shine" />
+          <div className="relative">
+            <p className="text-xs font-bold uppercase tracking-[0.18em] text-ink-900/70">Your child, our care</p>
+            <p className="mt-1.5 font-[family-name:var(--font-editorial)] text-2xl font-semibold text-ink-900 sm:text-3xl">
+              Book a visit in under a minute
+            </p>
+          </div>
+          <Link
+            href="/appointment"
+            data-magnetic
+            className="relative inline-flex items-center gap-2 rounded-full bg-ink-900 px-6 py-3.5 text-sm font-semibold text-white shadow-luxe transition hover:bg-ink-800"
+          >
+            Book Appointment
+            <ArrowUpRight aria-hidden className="h-4 w-4" />
+          </Link>
+        </Reveal>
+      </div>
+
       <Reveal stagger className="site-container relative grid gap-10 py-16 sm:grid-cols-2 lg:grid-cols-12 lg:gap-12">
         <div className="lg:col-span-2">
           <Image src="/images/logo-title3.webp" alt={site.name} width={144} height={144} unoptimized className="h-28 w-28 max-w-none rounded-md" />
@@ -63,9 +84,9 @@ export function Footer() {
           <ul className="grid grid-cols-2 gap-x-8 gap-y-4 text-ink-100">
             {links.map((l) => (
               <li key={l.href}>
-                <Link href={l.href} className="inline-flex items-center gap-2 hover:text-brand-300">
-                  <span aria-hidden className="text-brand-400">→</span>
-                  {l.label}
+                <Link href={l.href} className="footer-link group inline-flex items-center gap-2 hover:text-brand-300">
+                  <span aria-hidden className="text-brand-400 transition-transform duration-300 group-hover:translate-x-1.5">→</span>
+                  <span className="footer-link-text">{l.label}</span>
                 </Link>
               </li>
             ))}
@@ -104,7 +125,7 @@ export function Footer() {
                   target="_blank"
                   rel="noopener noreferrer"
                   aria-label={s.label}
-                  className={`flex h-7 w-7 items-center justify-center rounded-full text-[11px] font-bold text-white hover:opacity-80 ${socialStyle[s.label]?.bg ?? "bg-brand-600"}`}
+                  className={`flex h-7 w-7 items-center justify-center rounded-full text-[11px] font-bold text-white transition duration-300 hover:-translate-y-1 hover:scale-125 hover:rotate-6 ${socialStyle[s.label]?.bg ?? "bg-brand-600"}`}
                 >
                   {socialStyle[s.label]?.short ?? s.label[0]}
                 </a>
