@@ -105,62 +105,64 @@ export default function AboutPage() {
         </Reveal>
 
         {/* Target of the hero "Mission & Vision" button. scroll-mt keeps it clear of the sticky header. */}
-        <Reveal delay={0.15} className="lg:col-span-7">
-          <div id="mission-vision" className="scroll-mt-40 space-y-10 px-2 py-4 sm:px-5">
+        <div id="mission-vision" className="scroll-mt-40 px-2 py-4 sm:px-5 lg:col-span-7">
+          <Reveal stagger className="space-y-10">
             {missionVision.map((item) => {
               const isLeft = item.imageSide === "left";
               return (
-                <div key={item.key} className="relative">
+                <div key={item.key} className="group relative">
                   <span
                     aria-hidden
-                    className={`pointer-events-none absolute select-none font-display text-4xl font-extrabold uppercase tracking-wider text-ink-900/[0.06] sm:text-5xl ${
-                      isLeft ? "-top-6 right-4" : "-bottom-6 left-4"
+                    className={`pointer-events-none absolute select-none font-display text-4xl font-extrabold uppercase tracking-wider text-ink-900/[0.08] transition-all duration-500 ease-out sm:text-5xl ${
+                      isLeft
+                        ? "-top-6 right-5 group-hover:-translate-y-1 group-hover:text-brand-600/15"
+                        : "-bottom-6 left-5 group-hover:translate-y-1 group-hover:text-brand-600/15"
                     }`}
                   >
                     {item.watermark}
                   </span>
 
                   <blockquote
-                    className={`relative flex items-center gap-4 rounded-2xl border border-cream-200 bg-white px-5 py-5 shadow-luxe sm:gap-6 sm:px-7 ${
+                    className={`relative flex items-center gap-5 rounded-2xl border border-cream-200 bg-white px-5 py-5 shadow-luxe transition-all duration-300 ease-out hover:-translate-y-1 hover:border-brand-300 hover:shadow-soft motion-reduce:hover:translate-y-0 sm:gap-7 sm:px-7 ${
                       isLeft ? "flex-row" : "flex-row-reverse"
                     }`}
                   >
                     <div
-                      className={`relative h-24 w-24 shrink-0 overflow-hidden rounded-2xl border-4 border-white shadow-luxe sm:h-32 sm:w-32 ${
-                        isLeft ? "-ml-8 -my-8 -rotate-6 sm:-ml-10" : "-mr-8 -my-8 rotate-6 sm:-mr-10"
+                      className={`relative h-28 w-28 shrink-0 overflow-hidden rounded-2xl border-4 border-white shadow-luxe transition-transform duration-500 ease-out group-hover:rotate-0 group-hover:scale-105 motion-reduce:group-hover:scale-100 sm:h-36 sm:w-36 ${
+                        isLeft ? "-my-8 -ml-7 -rotate-6 sm:-ml-10" : "-my-8 -mr-7 rotate-6 sm:-mr-10"
                       }`}
                     >
-                      <Image src={item.src} alt={item.alt} fill sizes="128px" className="object-cover" />
+                      <Image
+                        src={item.src}
+                        alt={item.alt}
+                        fill
+                        sizes="(min-width: 640px) 320px, 240px"
+                        className="object-cover"
+                      />
                     </div>
 
                     <div className={`min-w-0 flex-1 ${isLeft ? "text-right" : "text-left"}`}>
-                      <h3 className="text-xl font-extrabold text-ink-900 sm:text-2xl">{item.label}</h3>
+                      <h3 className="text-xl font-extrabold text-ink-900 transition-colors duration-300 group-hover:text-brand-700 sm:text-2xl">
+                        {item.label}
+                      </h3>
                       <p className="mt-1.5 text-sm leading-relaxed text-ink-700 sm:text-base">{item.text}</p>
                     </div>
                   </blockquote>
                 </div>
               );
             })}
-          </div>
-        </Reveal>
+          </Reveal>
+        </div>
       </section>
 
-      {/* Philosophy */}
-      <section className="relative overflow-hidden bg-brand-600 py-24 text-white">
-        <div aria-hidden className="pointer-events-none absolute -left-20 -top-20 h-72 w-72 rounded-full bg-brand-400/40 blur-3xl" />
-        <div aria-hidden className="pointer-events-none absolute -bottom-24 right-0 h-80 w-80 rounded-full bg-brand-800/50 blur-3xl" />
-        <div className="relative mx-auto max-w-4xl px-5 text-center">
-          <p className="text-sm font-bold uppercase tracking-widest text-brand-100">Our healthcare philosophy</p>
-          <TextReveal
-            as="p"
-            text={site.vision}
-            className="mt-6 font-display text-4xl font-extrabold leading-tight text-white md:text-6xl"
-          />
-          <Reveal>
-            <p className="mx-auto mt-6 max-w-2xl text-lg text-brand-50">
-              These words from our vision guide every department, from the newborn unit to the pediatric outpatient clinic.
-            </p>
-          </Reveal>
+      {/* Facilities, 3D showcase */}
+      <section className="overflow-hidden bg-cream-100 py-14 lg:py-16">
+        <div className="mx-auto max-w-none px-5 lg:px-16 2xl:px-24">
+          <SectionHeading eyebrow="Hospital environment and infrastructure" title="Facilities under one roof" />
+          <div className="mt-10">
+            <FacilityShowcase images={[...facilityImages]} />
+          </div>
+          <p className="mt-8 text-center text-sm text-ink-500">{site.address.full}</p>
         </div>
       </section>
 
@@ -183,17 +185,6 @@ export default function AboutPage() {
         <p className="mt-8 text-center text-sm text-ink-500">
           Services: {services.map((s) => s.name).join(", ")}.
         </p>
-      </section>
-
-      {/* Facilities, 3D showcase */}
-      <section className="overflow-hidden bg-cream-100 py-24">
-        <div className="mx-auto max-w-none px-5 lg:px-16 2xl:px-24">
-          <SectionHeading eyebrow="Hospital environment and infrastructure" title="Facilities under one roof" />
-          <div className="mt-14">
-            <FacilityShowcase images={[...facilityImages]} />
-          </div>
-          <p className="mt-10 text-center text-sm text-ink-500">{site.address.full}</p>
-        </div>
       </section>
 
       {/* Commitment */}
