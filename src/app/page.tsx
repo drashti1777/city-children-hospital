@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import { Hero } from "@/components/sections/home/Hero";
-import { CareJourneySection } from "@/components/sections/home/CareJourneySection";
+// import { CareJourneySection } from "@/components/sections/home/CareJourneySection";
 import { Intro } from "@/components/sections/home/Intro";
 import { SpecialitiesSection } from "@/components/sections/home/SpecialitiesSection";
 import { DoctorsSection } from "@/components/sections/home/DoctorsSection";
@@ -29,7 +29,7 @@ export default function HomePage() {
     <>
       <Hero />
       <CareMarquee />
-      <CareJourneySection />
+      {/* <CareJourneySection /> */}
       <WaveDivider bg="#ffffff" fill="#fffcf7" />
       <Intro />
       <WaveDivider bg="#fffcf7" fill="#faf4ea" />

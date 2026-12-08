@@ -9,8 +9,8 @@ import { SectionHeading } from "@/components/ui/SectionHeading";
 
 export function SpecialitiesSection() {
   return (
-    <section className="bg-cream-100 py-14 lg:py-16">
-      <div className="site-container grid items-start gap-10 lg:grid-cols-12 lg:gap-12">
+    <section className="bg-cream-100 py-12 lg:py-16">
+      <div className="site-container grid items-center gap-10 lg:grid-cols-12 lg:gap-12">
         <div className="lg:col-span-7">
           <SectionHeading
             align="left"
@@ -19,7 +19,7 @@ export function SpecialitiesSection() {
             description="Explore our specialized pediatric, surgical, and supportive departments tailored for newborns, children, and adolescents."
           />
 
-          <Reveal stagger className="mt-8 grid gap-3 sm:grid-cols-2">
+          <Reveal stagger className="mt-7 grid gap-3 sm:grid-cols-2">
             {specialities.map((s) => (
               <Link
                 key={s.slug}
@@ -45,7 +45,7 @@ export function SpecialitiesSection() {
 
         <Reveal className="lg:col-span-5">
           <div className="overflow-hidden rounded-[2rem] bg-white shadow-luxe">
-            <div className="relative aspect-[16/10] overflow-hidden">
+            <div className="relative aspect-[2/1] overflow-hidden">
               <Image
                 src="/images/hero-family-hd.webp"
                 alt="Bright, welcoming child-friendly hospital lobby and family care environment"
@@ -62,13 +62,18 @@ export function SpecialitiesSection() {
               </p>
             </div>
 
-            <div className="p-6 sm:p-7">
+            <div className="p-5 sm:p-6">
               <h3 className="text-xl font-bold text-ink-900">Our Core Facilities</h3>
-              <p className="mt-1.5 text-sm text-ink-500">{site.tagline} — complete clinical support on site.</p>
+              <p className="mt-1 text-sm text-ink-500">{site.tagline} — complete clinical support on site.</p>
 
-              <ul className="mt-5 grid gap-3 sm:grid-cols-2 lg:grid-cols-1">
-                {site.facilities.map((f) => (
-                  <li key={f} className="flex items-center gap-3 rounded-xl bg-cream-50 px-3.5 py-2.5 text-sm font-medium text-ink-800">
+              <ul className="mt-4 grid gap-2.5 sm:grid-cols-2">
+                {site.facilities.map((f, i) => (
+                  <li
+                    key={f}
+                    className={`flex items-center gap-2.5 rounded-xl bg-cream-50 px-3.5 py-2.5 text-sm font-medium text-ink-800 ${
+                      i === site.facilities.length - 1 && site.facilities.length % 2 === 1 ? "sm:col-span-2" : ""
+                    }`}
+                  >
                     <CheckCircle2 aria-hidden className="h-4.5 w-4.5 shrink-0 text-brand-600" />
                     {f}
                   </li>
@@ -77,7 +82,7 @@ export function SpecialitiesSection() {
 
               <Link
                 href="/appointment"
-                className="mt-6 inline-flex w-full items-center justify-center gap-2 rounded-full bg-ink-900 px-5 py-3 text-sm font-semibold text-white transition hover:bg-brand-600"
+                className="mt-5 inline-flex w-full items-center justify-center gap-2 rounded-full bg-ink-900 px-5 py-3 text-sm font-semibold text-white transition hover:bg-brand-600"
               >
                 <CalendarCheck aria-hidden className="h-4 w-4" />
                 Book a Specialist Consultation

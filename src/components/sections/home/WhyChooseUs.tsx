@@ -29,11 +29,7 @@ const reasons = [
 
 export function WhyChooseUs() {
   return (
-    <section className="relative overflow-hidden bg-ink-900 py-20 text-white lg:py-28">
-      <div
-        aria-hidden
-        className="pointer-events-none absolute -left-32 -top-32 h-96 w-96 rounded-full bg-brand-500/20 blur-3xl"
-      />
+    <section className="relative overflow-hidden bg-ink-900 pb-10 pt-14 text-white lg:pb-12 lg:pt-16">
       <div className="site-container relative grid items-center gap-12 lg:grid-cols-12 lg:gap-16">
         <Reveal className="lg:col-span-6">
           <SectionHeading
@@ -44,42 +40,50 @@ export function WhyChooseUs() {
             description="From the first cry to the teenage years, we combine medical excellence with genuine empathy for your family."
           />
 
-          <ul className="mt-9 grid gap-4 sm:grid-cols-2">
+          <ul className="mt-8 space-y-3">
             {reasons.map(({ icon: Icon, title, text }) => (
               <li
                 key={title}
-                className="group rounded-2xl border border-white/10 bg-white/5 p-5 transition duration-300 hover:-translate-y-1.5 hover:border-brand-400/60 hover:bg-white/10"
+                className="group relative flex items-start gap-4 overflow-hidden rounded-xl border border-cream-200 bg-white px-5 py-4 transition-all duration-300 ease-out hover:translate-x-1.5 hover:border-brand-300 hover:bg-brand-100 hover:shadow-soft motion-reduce:hover:translate-x-0"
               >
-                <span className="flex h-11 w-11 items-center justify-center rounded-xl bg-brand-500 text-ink-900 transition duration-300 group-hover:rotate-6 group-hover:scale-110">
+                <span
+                  aria-hidden
+                  className="absolute inset-y-3 left-0 w-1 origin-center scale-y-0 rounded-r-full bg-brand-600 transition-transform duration-300 ease-out group-hover:scale-y-100"
+                />
+                <span className="mt-0.5 flex h-10 w-10 shrink-0 items-center justify-center rounded-lg bg-brand-100 text-brand-700 transition-colors duration-300 group-hover:bg-brand-600 group-hover:text-white">
                   <Icon aria-hidden className="h-5 w-5" />
                 </span>
-                <h3 className="mt-4 text-base font-bold !text-white">{title}</h3>
-                <p className="mt-1.5 text-sm leading-relaxed text-cream-200">{text}</p>
+                <div>
+                  <h3 className="text-base font-bold leading-snug text-ink-900 transition-colors duration-300 group-hover:text-brand-700">
+                    {title}
+                  </h3>
+                  <p className="mt-1 text-sm leading-relaxed text-ink-700">{text}</p>
+                </div>
               </li>
             ))}
           </ul>
 
-          <div className="mt-9">
+          <div className="mt-8">
             <Button href="/appointment">Book an Appointment</Button>
           </div>
         </Reveal>
 
         <div className="relative lg:col-span-6">
-          <div className="rounded-[2rem] shadow-luxe">
-            <div className="aspect-[4/5] overflow-hidden rounded-[2rem]">
+          <div className="overflow-hidden rounded-2xl shadow-luxe">
+            <div className="aspect-[10/9] overflow-hidden">
               <Image
                 src="/images/hero-family-hd.webp"
                 alt="Happy family with their child at City Children & Neonatal Hospital"
                 width={1200}
                 height={1500}
                 sizes="(min-width:1024px) 46vw, 100vw"
-                className="animate-kenburns h-full w-full object-cover"
+                className="h-full w-full object-cover"
               />
             </div>
           </div>
-          <div className="animate-float absolute -bottom-5 left-4 rounded-2xl bg-brand-500 px-5 py-4 text-ink-900 shadow-soft sm:left-8">
-            <p className="text-2xl font-extrabold leading-none">60,000+</p>
-            <p className="mt-1 text-xs font-bold uppercase tracking-widest">Happy patients</p>
+          <div className="absolute bottom-5 left-5 rounded-xl border border-white/15 bg-ink-900/90 px-5 py-3.5 text-white backdrop-blur-sm sm:bottom-6 sm:left-6">
+            <p className="text-2xl font-bold leading-none text-brand-400">60,000+</p>
+            <p className="mt-1 text-xs font-medium uppercase tracking-wider text-cream-100/80">Happy patients</p>
           </div>
         </div>
       </div>

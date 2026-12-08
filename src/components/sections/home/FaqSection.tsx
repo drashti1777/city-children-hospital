@@ -25,11 +25,11 @@ const faqs = [
 
 export function FaqSection() {
   return (
-    <section className="bg-cream-50 py-14 lg:py-20">
-      <div className="site-container grid items-center gap-12 lg:grid-cols-12 lg:gap-16">
+    <section className="bg-cream-50 py-12 lg:py-14">
+      <div className="site-container grid items-center gap-8 lg:grid-cols-12 lg:gap-12">
         <div className="lg:col-span-5">
           <div className="rounded-[2rem] shadow-luxe">
-            <div className="aspect-[4/5] overflow-hidden rounded-[2rem]">
+            <div className="aspect-[5/4] overflow-hidden rounded-[2rem]">
               <Image
                 src="/images/hero-pediatric-hd.webp"
                 alt="Pediatrician talking with a child and mother"
@@ -49,7 +49,7 @@ export function FaqSection() {
             title="Frequently Asked Questions"
             description="Quick answers for parents about care, appointments and emergencies."
           />
-          <Reveal stagger className="mt-8 space-y-3">
+          <Reveal stagger className="mt-6 space-y-3">
             {faqs.map((f) => (
               <details
                 key={f.q}

@@ -31,6 +31,27 @@ const approach = [
   { icon: HeartHandshake, color: "bg-dot-purple", title: "Counseling", text: "Child psychological, health guidance and genetic disorder counselling." },
 ];
 
+const missionVision = [
+  {
+    key: "mission",
+    label: "Mission",
+    watermark: "MISSION",
+    text: site.mission,
+    src: "/images/hero-neonatal-hd.webp",
+    alt: "Newborn care at City Children & Neonatal Hospital",
+    imageSide: "left" as const,
+  },
+  {
+    key: "vision",
+    label: "Vision",
+    watermark: "VISION",
+    text: site.vision,
+    src: "/images/hero-pediatric-hd.webp",
+    alt: "Pediatrician caring for a child with mother",
+    imageSide: "right" as const,
+  },
+];
+
 export default function AboutPage() {
   return (
     <>
@@ -75,39 +96,51 @@ export default function AboutPage() {
       </section>
 
       {/* About the hospital */}
-      <section className="mx-auto grid max-w-none items-center gap-14 px-5 py-24 lg:grid-cols-2 lg:px-16 2xl:px-24">
-        <div className="grid grid-cols-2 gap-4">
-          <Tilt className="col-span-2">
-            <div className="relative aspect-[3/2] overflow-hidden rounded-[1.75rem] shadow-soft">
-              <Image src="/images/image10.webp" alt="Inside the hospital" fill sizes="(min-width:1024px) 45vw, 100vw" className="object-cover" />
-            </div>
-          </Tilt>
-          <Tilt>
-            <div className="relative aspect-[3/2] overflow-hidden rounded-[1.5rem] shadow-card">
-              <Image src="/images/g5.webp" alt="Out-patient department" fill sizes="(min-width:1024px) 22vw, 50vw" className="object-cover" />
-            </div>
-          </Tilt>
-          <Tilt>
-            <div className="relative aspect-[3/2] overflow-hidden rounded-[1.5rem] shadow-card">
-              <Image src="/images/g1.webp" alt="Indoor checkup" fill sizes="(min-width:1024px) 22vw, 50vw" className="object-cover" />
-            </div>
-          </Tilt>
-        </div>
-        <Reveal>
+      <section className="mx-auto grid max-w-none items-center gap-10 px-5 py-14 lg:grid-cols-12 lg:gap-12 lg:px-16 lg:py-16 2xl:px-24">
+        <Reveal className="lg:col-span-5">
           <SectionHeading align="left" eyebrow="About the hospital" title="A hospital for newborns, children and adolescents" />
-          <p className="mt-5 text-lg text-ink-700">
+          <p className="mt-5 text-base leading-relaxed text-ink-700 sm:text-lg">
             {site.name} is located in Bhavnagar and has been serving families since {site.established}. Its facilities include {site.facilities.slice(0, -1).join(", ")} and {site.facilities.at(-1)}.
           </p>
-          {/* Target of the hero "Mission & Vision" button. scroll-mt keeps it clear of the sticky header. */}
-          <div id="mission-vision" className="scroll-mt-40">
-            <blockquote className="mt-8 rounded-2xl border-l-4 border-brand-500 bg-brand-50 p-5">
-              <p className="text-xs font-bold uppercase tracking-widest text-brand-700">Our mission</p>
-              <p className="mt-2 text-lg font-semibold text-ink-900">{site.mission}</p>
-            </blockquote>
-            <blockquote className="mt-4 rounded-2xl border-l-4 border-brand-500 bg-brand-50 p-5">
-              <p className="text-xs font-bold uppercase tracking-widest text-brand-700">Our vision</p>
-              <p className="mt-2 text-lg font-semibold text-ink-900">{site.vision}</p>
-            </blockquote>
+        </Reveal>
+
+        {/* Target of the hero "Mission & Vision" button. scroll-mt keeps it clear of the sticky header. */}
+        <Reveal delay={0.15} className="lg:col-span-7">
+          <div id="mission-vision" className="scroll-mt-40 space-y-10 px-2 py-4 sm:px-5">
+            {missionVision.map((item) => {
+              const isLeft = item.imageSide === "left";
+              return (
+                <div key={item.key} className="relative">
+                  <span
+                    aria-hidden
+                    className={`pointer-events-none absolute select-none font-display text-4xl font-extrabold uppercase tracking-wider text-ink-900/[0.06] sm:text-5xl ${
+                      isLeft ? "-top-6 right-4" : "-bottom-6 left-4"
+                    }`}
+                  >
+                    {item.watermark}
+                  </span>
+
+                  <blockquote
+                    className={`relative flex items-center gap-4 rounded-2xl border border-cream-200 bg-white px-5 py-5 shadow-luxe sm:gap-6 sm:px-7 ${
+                      isLeft ? "flex-row" : "flex-row-reverse"
+                    }`}
+                  >
+                    <div
+                      className={`relative h-24 w-24 shrink-0 overflow-hidden rounded-2xl border-4 border-white shadow-luxe sm:h-32 sm:w-32 ${
+                        isLeft ? "-ml-8 -my-8 -rotate-6 sm:-ml-10" : "-mr-8 -my-8 rotate-6 sm:-mr-10"
+                      }`}
+                    >
+                      <Image src={item.src} alt={item.alt} fill sizes="128px" className="object-cover" />
+                    </div>
+
+                    <div className={`min-w-0 flex-1 ${isLeft ? "text-right" : "text-left"}`}>
+                      <h3 className="text-xl font-extrabold text-ink-900 sm:text-2xl">{item.label}</h3>
+                      <p className="mt-1.5 text-sm leading-relaxed text-ink-700 sm:text-base">{item.text}</p>
+                    </div>
+                  </blockquote>
+                </div>
+              );
+            })}
           </div>
         </Reveal>
       </section>
