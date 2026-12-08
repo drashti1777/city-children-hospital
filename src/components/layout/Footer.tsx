@@ -3,7 +3,15 @@ import Image from "next/image";
 import { ArrowUpRight, Mail, MapPin, Phone, Siren } from "lucide-react";
 import { site } from "@/data/site";
 import { Reveal } from "@/components/motion/Reveal";
-import { TextReveal } from "@/components/motion/TextReveal";
+
+const brandWordmark = "CITY CHILDREN".split("");
+const letterHoverColors = [
+  "hover:text-brand-400",
+  "hover:text-dot-red",
+  "hover:text-dot-green",
+  "hover:text-dot-blue",
+  "hover:text-dot-purple",
+];
 
 const links = [
   { label: "Home", href: "/" },
@@ -97,12 +105,33 @@ export function Footer() {
           <Image src="/images/qr-code.svg" alt={`QR code for ${site.url}`} width={120} height={120} unoptimized className="h-auto w-32 rounded-lg bg-white p-2" />
         </div>
       </Reveal>
-      <div aria-hidden={false} className="site-container relative overflow-hidden pb-6 text-center">
-        <TextReveal
-          as="p"
-          text="CITY CHILDREN"
-          className="footer-watermark select-none text-[clamp(3rem,13vw,11rem)] font-extrabold leading-none tracking-tight"
-        />
+      <div className="site-container relative overflow-hidden pb-8 pt-2 text-center">
+        <p
+          aria-label="City Children"
+          className="flex select-none flex-wrap justify-center font-display text-[clamp(2.75rem,11.5vw,10rem)] font-extrabold leading-[0.95] tracking-tight text-white/15"
+        >
+          {brandWordmark.map((char, i) =>
+            char === " " ? (
+              <span key={i} className="w-[0.28em]" aria-hidden />
+            ) : (
+              <span
+                key={i}
+                aria-hidden
+                className={`inline-block transition-all duration-300 ease-out hover:-translate-y-2 motion-reduce:hover:translate-y-0 ${letterHoverColors[i % letterHoverColors.length]
+                  }`}
+              >
+                {char}
+              </span>
+            ),
+          )}
+        </p>
+        <div className="mt-4 flex items-center justify-center gap-4">
+          <span aria-hidden className="h-px flex-1 bg-gradient-to-r from-transparent to-white/15" />
+          <p className="text-[11px] font-semibold uppercase tracking-[0.24em] text-ink-300 sm:text-xs">
+            &amp; Neonatal Hospital · Bhavnagar · Est. {site.established}
+          </p>
+          <span aria-hidden className="h-px flex-1 bg-gradient-to-l from-transparent to-white/15" />
+        </div>
       </div>
       <div className="relative border-t border-white/10">
         <div className="site-container flex flex-wrap items-center justify-between gap-4 py-5 text-sm text-ink-300">

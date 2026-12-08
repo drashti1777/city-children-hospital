@@ -58,18 +58,18 @@ export default function AboutPage() {
       {/* Hero */}
       <section className="relative overflow-hidden hero-surface">
         <FloatingShapes className="pointer-events-none absolute -left-16 bottom-0 hidden w-80 opacity-70 lg:block" variant="dots" />
-        <div className="relative mx-auto grid max-w-none items-center gap-12 px-5 pb-20 pt-8 lg:grid-cols-2 lg:px-16 2xl:px-24">
+        <div className="relative mx-auto grid max-w-none items-center gap-8 px-5 pb-14 pt-6 lg:grid-cols-2 lg:gap-10 lg:px-16 2xl:px-24">
           <div className="lg:col-span-2"><Breadcrumbs items={[{ label: "About Hospital" }]} /></div>
           <div>
             <p className="inline-flex items-center gap-2 rounded-full bg-white px-4 py-1.5 text-sm font-bold uppercase tracking-widest text-brand-700 shadow-card">
               About us
             </p>
-            <TextReveal as="h1" onLoad text={site.name} className="mt-5 text-4xl font-extrabold leading-[1.1] md:text-6xl" />
+            <TextReveal as="h1" onLoad text={site.name} className="mt-4 text-4xl font-extrabold leading-[1.08] md:text-5xl" />
             <Reveal delay={0.4}>
-              <p className="mt-6 max-w-xl text-lg text-ink-700">
+              <p className="mt-4 max-w-xl text-base leading-relaxed text-ink-700 sm:text-lg">
                 Established in {site.established} City Children And Neonatal Hospital ,Our Experience And Dedicated Qualified Team Provide A Best Service To Those In Need. It Is Truly Newborn And Child Friendly Hospital.
               </p>
-              <div className="mt-8 flex flex-wrap gap-3">
+              <div className="mt-6 flex flex-wrap gap-3">
                 <Button href="/appointment">Book Appointment</Button>
                 <Button href="#mission-vision" variant="outline">Mission &amp; Vision</Button>
               </div>
@@ -96,7 +96,7 @@ export default function AboutPage() {
       </section>
 
       {/* About the hospital */}
-      <section className="mx-auto grid max-w-none items-center gap-10 px-5 py-14 lg:grid-cols-12 lg:gap-12 lg:px-16 lg:py-16 2xl:px-24">
+      <section className="mx-auto grid max-w-none items-center gap-10 overflow-x-clip px-5 py-14 lg:grid-cols-12 lg:gap-12 lg:px-16 lg:py-16 2xl:px-24">
         <Reveal className="lg:col-span-5">
           <SectionHeading align="left" eyebrow="About the hospital" title="A hospital for newborns, children and adolescents" />
           <p className="mt-5 text-base leading-relaxed text-ink-700 sm:text-lg">
@@ -105,53 +105,51 @@ export default function AboutPage() {
         </Reveal>
 
         {/* Target of the hero "Mission & Vision" button. scroll-mt keeps it clear of the sticky header. */}
-        <div id="mission-vision" className="scroll-mt-40 px-2 py-4 sm:px-5 lg:col-span-7">
-          <Reveal stagger className="space-y-10">
-            {missionVision.map((item) => {
-              const isLeft = item.imageSide === "left";
-              return (
-                <div key={item.key} className="group relative">
-                  <span
-                    aria-hidden
-                    className={`pointer-events-none absolute select-none font-display text-4xl font-extrabold uppercase tracking-wider text-ink-900/[0.08] transition-all duration-500 ease-out sm:text-5xl ${
-                      isLeft
-                        ? "-top-6 right-5 group-hover:-translate-y-1 group-hover:text-brand-600/15"
-                        : "-bottom-6 left-5 group-hover:translate-y-1 group-hover:text-brand-600/15"
+        <div id="mission-vision" className="scroll-mt-40 space-y-12 px-2 py-6 sm:space-y-14 sm:px-5 lg:col-span-7">
+          {missionVision.map((item, idx) => {
+            const isLeft = item.imageSide === "left";
+            return (
+              <Reveal key={item.key} direction={isLeft ? "left" : "right"} delay={idx * 0.12} className="group relative">
+                <span
+                  aria-hidden
+                  className={`pointer-events-none absolute z-10 select-none font-display text-4xl font-extrabold uppercase tracking-wider text-ink-900/[0.08] transition-all duration-500 ease-out sm:text-5xl ${
+                    isLeft
+                      ? "-top-5 right-6 group-hover:-translate-y-1 group-hover:text-brand-600/15"
+                      : "-bottom-5 left-6 group-hover:translate-y-1 group-hover:text-brand-600/15"
+                  }`}
+                >
+                  {item.watermark}
+                </span>
+
+                <blockquote
+                  className={`relative flex items-center gap-5 rounded-2xl border border-cream-200 bg-white px-5 py-6 shadow-luxe transition-all duration-300 ease-out hover:-translate-y-1 hover:border-brand-300 hover:shadow-soft motion-reduce:hover:translate-y-0 sm:gap-8 sm:px-8 sm:py-7 ${
+                    isLeft ? "flex-row" : "flex-row-reverse"
+                  }`}
+                >
+                  <div
+                    className={`relative h-32 w-32 shrink-0 overflow-hidden rounded-2xl border-4 border-white shadow-luxe transition-transform duration-500 ease-out group-hover:rotate-0 group-hover:scale-105 motion-reduce:group-hover:scale-100 sm:h-44 sm:w-44 ${
+                      isLeft ? "-my-10 -ml-7 -rotate-6 sm:-ml-10" : "-my-10 -mr-7 rotate-6 sm:-mr-10"
                     }`}
                   >
-                    {item.watermark}
-                  </span>
+                    <Image
+                      src={item.src}
+                      alt={item.alt}
+                      fill
+                      sizes="(min-width: 640px) 380px, 260px"
+                      className="object-cover"
+                    />
+                  </div>
 
-                  <blockquote
-                    className={`relative flex items-center gap-5 rounded-2xl border border-cream-200 bg-white px-5 py-5 shadow-luxe transition-all duration-300 ease-out hover:-translate-y-1 hover:border-brand-300 hover:shadow-soft motion-reduce:hover:translate-y-0 sm:gap-7 sm:px-7 ${
-                      isLeft ? "flex-row" : "flex-row-reverse"
-                    }`}
-                  >
-                    <div
-                      className={`relative h-28 w-28 shrink-0 overflow-hidden rounded-2xl border-4 border-white shadow-luxe transition-transform duration-500 ease-out group-hover:rotate-0 group-hover:scale-105 motion-reduce:group-hover:scale-100 sm:h-36 sm:w-36 ${
-                        isLeft ? "-my-8 -ml-7 -rotate-6 sm:-ml-10" : "-my-8 -mr-7 rotate-6 sm:-mr-10"
-                      }`}
-                    >
-                      <Image
-                        src={item.src}
-                        alt={item.alt}
-                        fill
-                        sizes="(min-width: 640px) 320px, 240px"
-                        className="object-cover"
-                      />
-                    </div>
-
-                    <div className={`min-w-0 flex-1 ${isLeft ? "text-right" : "text-left"}`}>
-                      <h3 className="text-xl font-extrabold text-ink-900 transition-colors duration-300 group-hover:text-brand-700 sm:text-2xl">
-                        {item.label}
-                      </h3>
-                      <p className="mt-1.5 text-sm leading-relaxed text-ink-700 sm:text-base">{item.text}</p>
-                    </div>
-                  </blockquote>
-                </div>
-              );
-            })}
-          </Reveal>
+                  <div className={`min-w-0 flex-1 ${isLeft ? "text-right" : "text-left"}`}>
+                    <h3 className="text-xl font-extrabold text-ink-900 transition-colors duration-300 group-hover:text-brand-700 sm:text-2xl">
+                      {item.label}
+                    </h3>
+                    <p className="mt-1.5 text-sm leading-relaxed text-ink-700 sm:text-base">{item.text}</p>
+                  </div>
+                </blockquote>
+              </Reveal>
+            );
+          })}
         </div>
       </section>
 

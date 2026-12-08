@@ -25,7 +25,18 @@ const photos: GalleryPhoto[] = [
 export default function GalleryPage() {
   return (
     <>
-      <PageHero title="Gallery" crumbs={[{ label: "Gallery" }]} />
+      <PageHero
+        eyebrow="Inside Our Hospital"
+        title="Gallery"
+        description="Explore our child-friendly rooms, waiting lounges, NICU, PICU, and dedicated pediatric care spaces."
+        crumbs={[{ label: "Gallery" }]}
+        image="/images/gallery-reception-desk.webp"
+        imageAlt="Hospital reception desk at City Children & Neonatal Hospital"
+        secondaryImage="/images/gallery-toy-gallery.webp"
+        badge={`${photos.length} Hospital Spaces`}
+        highlight="Bhavnagar Campus"
+        caption="Warm, hygienic & child-friendly spaces"
+      />
       <section className="mx-auto max-w-none px-5 pb-20 pt-4 lg:px-16 2xl:px-24">
         <GalleryGrid photos={photos} />
       </section>

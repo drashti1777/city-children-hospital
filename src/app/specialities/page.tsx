@@ -1,13 +1,11 @@
 import type { Metadata } from "next";
 import Image from "next/image";
-import { Breadcrumbs } from "@/components/layout/Breadcrumbs";
 import { AppointmentCTA } from "@/components/ui/AppointmentCTA";
+import { PageHero } from "@/components/ui/PageHero";
 import { SectionHeading } from "@/components/ui/SectionHeading";
 import { SpecialityShowcase } from "@/components/sections/speciality/SpecialityShowcase";
 import { ClipReveal } from "@/components/motion/ClipReveal";
-import { FloatingShapes } from "@/components/motion/FloatingShapes";
 import { Reveal } from "@/components/motion/Reveal";
-import { TextReveal } from "@/components/motion/TextReveal";
 import { specialities } from "@/data/specialities";
 import { specialityContent } from "@/data/speciality-content";
 import { doctors } from "@/data/doctors";
@@ -22,33 +20,33 @@ export const metadata: Metadata = {
 export default function SpecialitiesPage() {
   return (
     <>
-      <section className="relative overflow-hidden hero-surface">
-        <FloatingShapes className="pointer-events-none absolute -right-6 top-4 hidden h-64 w-80 md:block" />
-        <div className="relative mx-auto max-w-none lg:px-16 2xl:px-24 px-5 pb-16 pt-8">
-          <Breadcrumbs items={[{ label: "Our Specialities" }]} />
-          <TextReveal
-            as="h1"
-            onLoad
-            text="Specialized Care for Every Little Need"
-            className="mt-8 max-w-4xl text-5xl font-extrabold leading-[1.05] md:text-7xl"
-          />
-        </div>
-      </section>
+      <PageHero
+        eyebrow={`${specialities.length} Pediatric Departments`}
+        title="Specialized Care for Every Little Need"
+        description="Comprehensive pediatric, surgical, and supportive departments tailored for newborns, children, and adolescents."
+        crumbs={[{ label: "Our Specialities" }]}
+        image="/images/nicu-suite-hd.webp"
+        imageAlt={`Modern NICU and PICU suite at ${site.name}`}
+        badge={`${specialities.length} Departments`}
+        highlight="NICU · PICU · OPD"
+        caption="Complete pediatric care under one roof"
+        cta={{ label: "Book Appointment", href: "/appointment" }}
+      />
 
-      <section className="mx-auto grid max-w-none lg:px-16 2xl:px-24 items-center gap-10 px-5 py-14 lg:grid-cols-2">
-        <Reveal>
+      <section className="mx-auto grid max-w-none items-center gap-8 px-5 py-10 lg:grid-cols-12 lg:gap-12 lg:px-16 lg:py-12 2xl:px-24">
+        <Reveal className="lg:col-span-7">
           <SectionHeading align="left" eyebrow="Introduction" title="One hospital, many pediatric departments" />
-          <p className="mt-5 text-lg text-ink-700">
+          <p className="mt-4 text-base leading-relaxed text-ink-700 sm:text-lg">
             {site.name} offers {specialities.length} pediatric departments for newborns, children and adolescents, along with NICU/PICU, vaccination, emergency care and counseling. Select any card to open its page.
           </p>
         </Reveal>
-        <ClipReveal from="right" className="aspect-[4/3] shadow-soft">
+        <ClipReveal from="right" className="aspect-[16/9] shadow-soft lg:col-span-5">
           <Image
             src="/images/g5.webp"
             alt="Out-patient department at City Children & Neonatal Hospital"
             width={620}
             height={420}
-            sizes="(min-width:1024px) 45vw, 100vw"
+            sizes="(min-width:1024px) 38vw, 100vw"
             className="h-full w-full object-cover"
           />
         </ClipReveal>

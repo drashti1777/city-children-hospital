@@ -55,7 +55,7 @@
   --color-ink-100: #ece7df;
 
   --font-sans: var(--font-body);
-  --font-display: var(--font-body);
+  --font-display: var(--font-editorial);
   --font-serif: var(--font-editorial);
   --shadow-soft: 0 18px 42px -14px rgba(184, 86, 0, 0.28);
   --shadow-card: 0 8px 30px -12px rgba(31, 28, 24, 0.12);
@@ -71,21 +71,20 @@ body {
   color: var(--color-foreground);
   font-family: var(--font-body), system-ui, sans-serif;
   line-height: 1.6;
-  font-feature-settings: "cv02", "cv03", "cv04", "cv11";
 }
 
 h1,
 h2 {
-  font-family: var(--font-editorial), var(--font-body), Georgia, serif;
+  font-family: var(--font-editorial), var(--font-body), system-ui, sans-serif;
   color: var(--color-ink-900);
-  letter-spacing: -0.02em;
+  letter-spacing: -0.015em;
 }
 
 h3,
 h4 {
   font-family: var(--font-body), system-ui, sans-serif;
   color: var(--color-ink-900);
-  letter-spacing: -0.015em;
+  letter-spacing: -0.01em;
 }
 
 /* Shared container: keeps left and right margins crisp and aligned across every section */

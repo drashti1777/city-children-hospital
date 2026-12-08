@@ -11,8 +11,8 @@ export function ParentGuideSection() {
   const [openIndex, setOpenIndex] = useState<number | null>(0);
 
   return (
-    <section className="bg-cream-100 py-14 lg:py-16">
-      <div className="site-container grid items-start gap-12 lg:grid-cols-12 lg:gap-14">
+    <section className="bg-cream-100 py-12 lg:py-14">
+      <div className="site-container grid items-center gap-10 lg:grid-cols-12 lg:gap-12">
         <div className="lg:col-span-5">
           <SectionHeading
             align="left"
@@ -21,7 +21,7 @@ export function ParentGuideSection() {
             description="Quick answers about OPD appointments, 24x7 pediatric and neonatal emergency support, facilities, and hospital location in Bhavnagar."
           />
 
-          <div className="mt-8 rounded-[1.75rem] border border-cream-300 bg-white p-6 shadow-card">
+          <div className="mt-6 rounded-[1.75rem] border border-cream-300 bg-white p-6 shadow-card">
             <p className="text-xs font-bold uppercase tracking-widest text-brand-700">Need immediate help?</p>
             <p className="mt-2 text-sm leading-relaxed text-ink-700">
               Our reception desk and 24x7 emergency team are ready to assist parents anytime.
@@ -39,7 +39,7 @@ export function ParentGuideSection() {
           </div>
         </div>
 
-        <div className="space-y-3.5 lg:col-span-7">
+        <div className="space-y-2.5 lg:col-span-7">
           {parentFaqs.map((item, idx) => {
             const isOpen = openIndex === idx;
             const panelId = `parent-faq-${idx}`;
@@ -55,7 +55,7 @@ export function ParentGuideSection() {
                   aria-expanded={isOpen}
                   aria-controls={panelId}
                   onClick={() => setOpenIndex(isOpen ? null : idx)}
-                  className="flex w-full items-center justify-between gap-4 px-6 py-5 text-left"
+                  className="flex w-full items-center justify-between gap-4 px-5 py-4 text-left"
                 >
                   <span className="font-display text-base font-bold text-ink-900 sm:text-lg">
                     {item.q}

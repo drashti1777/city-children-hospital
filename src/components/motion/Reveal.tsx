@@ -11,10 +11,17 @@ type Props = {
   /** Reveal each direct child with a stagger instead of the wrapper. */
   stagger?: boolean;
   delay?: number;
+  direction?: "up" | "left" | "right";
 };
 
-/** Scroll-triggered fade/slide-up. Only animates opacity + transform. Off for reduced motion. */
-export function Reveal({ children, as: Tag = "div", className, stagger, delay = 0 }: Props) {
+const offsets = {
+  up: { x: 0, y: 32 },
+  left: { x: -72, y: 0 },
+  right: { x: 72, y: 0 },
+};
+
+/** Scroll-triggered fade/slide reveal. Only animates opacity + transform. Off for reduced motion. */
+export function Reveal({ children, as: Tag = "div", className, stagger, delay = 0, direction = "up" }: Props) {
   const ref = useRef<HTMLElement>(null);
 
   useGSAP(
@@ -23,6 +30,7 @@ export function Reveal({ children, as: Tag = "div", className, stagger, delay = 
       if (!el) return;
       const { gsap } = getGsap();
       const mm = gsap.matchMedia();
+      const offset = offsets[direction];
       mm.add("(prefers-reduced-motion: no-preference)", () => {
         const targets = stagger ? Array.from(el.children) : [el];
         // Cards carry a CSS `transition` for their hover effect. While GSAP drives opacity/transform
@@ -31,7 +39,8 @@ export function Reveal({ children, as: Tag = "div", className, stagger, delay = 
         gsap.set(targets, { transition: "none" });
         gsap.from(targets, {
           opacity: 0,
-          y: 32,
+          x: offset.x,
+          y: offset.y,
           duration: 0.8,
           delay,
           ease: "power3.out",

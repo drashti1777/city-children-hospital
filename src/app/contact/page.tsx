@@ -1,11 +1,10 @@
 import type { Metadata } from "next";
 import { Clock, ExternalLink, Mail, MapPin, Phone, Siren } from "lucide-react";
-import { Breadcrumbs } from "@/components/layout/Breadcrumbs";
 import { ContactCard } from "@/components/cards/ContactCard";
 import { ContactForm } from "@/components/forms/ContactForm";
+import { PageHero } from "@/components/ui/PageHero";
 import { Placeholder } from "@/components/ui/Placeholder";
 import { Reveal } from "@/components/motion/Reveal";
-import { TextReveal } from "@/components/motion/TextReveal";
 import { site } from "@/data/site";
 
 export const metadata: Metadata = {
@@ -17,12 +16,18 @@ export const metadata: Metadata = {
 export default function ContactPage() {
   return (
     <>
-      <section className="hero-surface">
-        <div className="mx-auto max-w-none lg:px-16 2xl:px-24 px-5 pb-12 pt-8">
-          <Breadcrumbs items={[{ label: "Contact Us" }]} />
-          <TextReveal as="h1" onLoad text="We Are Here to Help" className="mt-8 text-5xl font-extrabold leading-[1.05] md:text-6xl" />
-        </div>
-      </section>
+      <PageHero
+        eyebrow="Reach Us Anytime"
+        title="We Are Here to Help"
+        description="Visit our hospital at Vishwakarma Circle, Bhavnagar, book an OPD visit, or call our 24x7 emergency desk."
+        crumbs={[{ label: "Contact Us" }]}
+        image="/images/hero-family-hd.webp"
+        imageAlt={`Welcoming lobby at ${site.name}`}
+        badge="24x7 Emergency"
+        highlight={`OPD: ${site.phone.display}`}
+        caption="Vishwakarma Circle, Bhavnagar"
+        cta={{ label: `Emergency: ${site.emergency.display}`, href: `tel:${site.emergency.tel}`, external: true }}
+      />
 
       <section className="mx-auto grid max-w-none lg:px-16 2xl:px-24 gap-10 px-5 py-8 lg:grid-cols-2">
         <Reveal className="space-y-5">

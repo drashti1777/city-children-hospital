@@ -26,13 +26,13 @@ export function HeroDeck({ established }: { established: string }) {
 
   return (
     <div
-      className="mx-auto w-full max-w-2xl"
+      className="mx-auto w-full max-w-xl"
       onMouseEnter={() => setPaused(true)}
       onMouseLeave={() => setPaused(false)}
       onFocus={() => setPaused(true)}
       onBlur={() => setPaused(false)}
     >
-      <div className="relative aspect-[16/11] w-full overflow-hidden rounded-[1.75rem] border border-cream-200 bg-cream-100 shadow-luxe">
+      <div className="relative aspect-[16/10] w-full overflow-hidden rounded-[1.75rem] border border-cream-200 bg-cream-100 shadow-luxe">
         {photos.map((photo, i) => (
           <Image
             key={photo.src}

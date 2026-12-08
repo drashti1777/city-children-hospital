@@ -41,17 +41,29 @@ export function DoctorDirectory({ doctors }: { doctors: Doctor[] }) {
       const { gsap } = getGsap();
       const mm = gsap.matchMedia();
       mm.add("(prefers-reduced-motion: no-preference)", () => {
-        const cards = Array.from(el.children);
-        // Same reason as Reveal.tsx: a CSS transition on the cards blocks GSAP's fade-in.
-        gsap.set(cards, { transition: "none" });
-        gsap.from(cards, {
-          opacity: 0,
-          y: 36,
-          duration: 0.7,
-          ease: "power3.out",
-          stagger: 0.08,
-          scrollTrigger: { trigger: el, start: "top 90%", once: true },
-          onComplete: () => gsap.set(cards, { clearProps: "transition,opacity,transform" }),
+        const cards = Array.from(el.children) as HTMLElement[];
+        const directions = [
+          { x: -56, y: 16 },
+          { x: 0, y: 52 },
+          { x: 0, y: -44 },
+          { x: 56, y: 16 },
+        ];
+        cards.forEach((card, i) => {
+          const dir = directions[i % directions.length];
+          gsap.set(card, { transition: "none" });
+          gsap.from(card, {
+            opacity: 0,
+            x: dir.x,
+            y: dir.y,
+            scale: 0.94,
+            duration: 0.75,
+            delay: (i % 4) * 0.08,
+            ease: "power3.out",
+            scrollTrigger: { trigger: card, start: "top 92%", once: true },
+            onComplete: () => {
+              gsap.set(card, { clearProps: "transition,opacity,transform" });
+            },
+          });
         });
       });
     },
@@ -59,7 +71,7 @@ export function DoctorDirectory({ doctors }: { doctors: Doctor[] }) {
   );
 
   return (
-    <div>
+    <div className="overflow-x-clip">
       <form role="search" onSubmit={(e) => e.preventDefault()} className="grid gap-4 rounded-3xl bg-brand-50 p-5 md:grid-cols-[1fr_16rem]">
         <div>
           <label htmlFor="doctor-search" className="mb-1 block text-sm font-semibold">Search by name</label>
