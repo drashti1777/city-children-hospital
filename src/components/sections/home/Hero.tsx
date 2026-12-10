@@ -1,5 +1,4 @@
 import { Ambulance, ArrowRight, Baby, CalendarCheck, Stethoscope, Syringe } from "lucide-react";
-import Link from "next/link";
 import { site } from "@/data/site";
 import { Button } from "@/components/ui/Button";
 import { LogoDots } from "@/components/ui/LogoDots";
@@ -13,26 +12,21 @@ const highlights = [
     icon: Ambulance,
     title: "24x7 Emergency",
     subtitle: "Pediatric & neonatal ambulance",
-    href: `tel:${site.emergency.tel}`,
-    external: true,
   },
   {
     icon: Baby,
     title: "NICU & PICU",
     subtitle: "Newborn & child critical care",
-    href: "/specialities#pediatric-neonatology",
   },
   {
     icon: Syringe,
     title: "Quality Vaccination",
     subtitle: "Birth to 18 years protection",
-    href: "/services/vaccination",
   },
   {
     icon: Stethoscope,
     title: "12 Specialities",
     subtitle: "Complete care under one roof",
-    href: "/specialities",
   },
 ];
 
@@ -92,13 +86,16 @@ export function Hero() {
           </div>
         </div>
 
-        {/* Clean 4-column quick-access trust strip */}
+        {/* Clean 4-column trust strip */}
         <Reveal stagger className="mt-12 grid gap-3 sm:grid-cols-2 lg:mt-16 lg:grid-cols-4 lg:gap-4">
           {highlights.map((item) => {
             const IconComp = item.icon;
-            const inner = (
-              <div className="group flex h-full items-center gap-3.5 rounded-2xl border border-cream-200 bg-white/95 p-4 shadow-card transition duration-200 hover:-translate-y-0.5 hover:border-brand-300 hover:shadow-soft">
-                <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-brand-50 text-brand-600 transition group-hover:bg-brand-600 group-hover:text-white">
+            return (
+              <div
+                key={item.title}
+                className="flex h-full items-center gap-3.5 rounded-2xl border border-cream-200 bg-white/95 p-4 shadow-card"
+              >
+                <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-brand-50 text-brand-600">
                   <IconComp aria-hidden className="h-5 w-5" />
                 </span>
                 <span className="min-w-0">
@@ -106,15 +103,6 @@ export function Hero() {
                   <span className="block truncate text-xs text-ink-500">{item.subtitle}</span>
                 </span>
               </div>
-            );
-            return item.external ? (
-              <a key={item.title} href={item.href}>
-                {inner}
-              </a>
-            ) : (
-              <Link key={item.title} href={item.href}>
-                {inner}
-              </Link>
             );
           })}
         </Reveal>
