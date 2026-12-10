@@ -3,7 +3,6 @@ import { Clock, ExternalLink, Mail, MapPin, Phone, Siren } from "lucide-react";
 import { ContactCard } from "@/components/cards/ContactCard";
 import { ContactForm } from "@/components/forms/ContactForm";
 import { PageHero } from "@/components/ui/PageHero";
-import { Placeholder } from "@/components/ui/Placeholder";
 import { Reveal } from "@/components/motion/Reveal";
 import { site } from "@/data/site";
 
@@ -45,7 +44,6 @@ export default function ContactPage() {
               Open in Google Maps <ExternalLink aria-hidden className="h-4 w-4" /><span className="sr-only">(opens in a new tab)</span>
             </a>
           </ContactCard>
-          <Placeholder label="OPD working hours" />
           <div>
             <h2 className="font-bold">Follow us</h2>
             <ul className="mt-2 flex flex-wrap gap-2">

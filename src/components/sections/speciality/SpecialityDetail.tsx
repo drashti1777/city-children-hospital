@@ -6,7 +6,6 @@ import { DoctorCard } from "@/components/cards/DoctorCard";
 import { AppointmentCTA } from "@/components/ui/AppointmentCTA";
 import { Button } from "@/components/ui/Button";
 import { Icon } from "@/components/ui/Icon";
-import { Placeholder } from "@/components/ui/Placeholder";
 import { SectionHeading } from "@/components/ui/SectionHeading";
 import { ClipReveal } from "@/components/motion/ClipReveal";
 import { Reveal } from "@/components/motion/Reveal";
@@ -154,46 +153,32 @@ export function SpecialityDetail({ name, icon, crumbs, content: c, doctors }: Pr
       ))}
 
       {/* Services */}
-      {!c.hideServices && (
+      {!c.hideServices && sv.items.length > 0 && (
       <section className="mx-auto max-w-none lg:px-16 2xl:px-24 px-5 py-16">
         <SectionHeading eyebrow={sv.eyebrow} title={sv.title} description={sv.description} />
-        {sv.items.length > 0 ? (
-          <Reveal stagger className="mt-10 grid gap-5 md:grid-cols-3">
-            {sv.items.map((x) => {
-              const body = (
-                <>
-                  <h3 className="text-lg font-bold">{x.title}</h3>
-                  {x.text && <p className="mt-2 flex-1 text-ink-700">{x.text}</p>}
-                  {x.href && (
-                    <span className="mt-4 inline-flex items-center gap-1 text-sm font-semibold text-brand-700">
-                      Learn more <ArrowUpRight aria-hidden className="h-4 w-4 transition group-hover:translate-x-0.5" />
-                    </span>
-                  )}
-                </>
-              );
-              const cls = "group flex flex-col rounded-3xl bg-white p-6 shadow-card transition duration-300 hover:-translate-y-1 hover:shadow-soft";
-              return x.href ? (
-                <Link key={x.title} href={x.href} className={cls}>{body}</Link>
-              ) : (
-                <div key={x.title} className={cls}>{body}</div>
-              );
-            })}
-          </Reveal>
-        ) : (
-          <div className="mx-auto mt-8 max-w-2xl">
-            <Placeholder label={sv.emptyLabel ?? sv.title} />
-          </div>
-        )}
+        <Reveal stagger className="mt-10 grid gap-5 md:grid-cols-3">
+          {sv.items.map((x) => {
+            const body = (
+              <>
+                <h3 className="text-lg font-bold">{x.title}</h3>
+                {x.text && <p className="mt-2 flex-1 text-ink-700">{x.text}</p>}
+                {x.href && (
+                  <span className="mt-4 inline-flex items-center gap-1 text-sm font-semibold text-brand-700">
+                    Learn more <ArrowUpRight aria-hidden className="h-4 w-4 transition group-hover:translate-x-0.5" />
+                  </span>
+                )}
+              </>
+            );
+            const cls = "group flex flex-col rounded-3xl bg-white p-6 shadow-card transition duration-300 hover:-translate-y-1 hover:shadow-soft";
+            return x.href ? (
+              <Link key={x.title} href={x.href} className={cls}>{body}</Link>
+            ) : (
+              <div key={x.title} className={cls}>{body}</div>
+            );
+          })}
+        </Reveal>
       </section>
       )}
-
-      {/* Sections without published content */}
-      {c.pending?.map((p) => (
-        <section key={p.title} className="mx-auto max-w-4xl px-5 py-10">
-          <SectionHeading eyebrow={p.eyebrow} title={p.title} />
-          <div className="mt-6"><Placeholder label={p.label} /></div>
-        </section>
-      ))}
 
       {/* Facilities */}
       {c.facilities && (
@@ -231,24 +216,17 @@ export function SpecialityDetail({ name, icon, crumbs, content: c, doctors }: Pr
       )}
 
       {/* Team */}
-      {!c.hideTeam && !(compact && doctors.length > 0) && (
-      <section className={`bg-gradient-to-br from-brand-50 to-leaf-50 ${compact ? "py-10" : "py-16"}`}>
+      {!c.hideTeam && !compact && doctors.length > 0 && (
+      <section className="bg-gradient-to-br from-brand-50 to-leaf-50 py-16">
         <div className="mx-auto max-w-none lg:px-16 2xl:px-24 px-5">
           <SectionHeading eyebrow="Medical team" title={c.teamTitle ?? "Our doctors"} />
-          {doctors.length > 0 ? (
-            <Reveal stagger className="mt-10 flex flex-wrap justify-center gap-6">
-              {doctors.map((d) => (
-                <div key={d.slug} className="w-full max-w-[17rem]">
-                  <DoctorCard doctor={d} />
-                </div>
-              ))}
-            </Reveal>
-          ) : (
-            <div className="mx-auto mt-8 max-w-2xl space-y-4 text-center">
-              <Placeholder label={`Doctors for ${name}`} />
-              <Button href="/doctors" variant="outline">See all doctors</Button>
-            </div>
-          )}
+          <Reveal stagger className="mt-10 flex flex-wrap justify-center gap-6">
+            {doctors.map((d) => (
+              <div key={d.slug} className="w-full max-w-[17rem]">
+                <DoctorCard doctor={d} />
+              </div>
+            ))}
+          </Reveal>
         </div>
       </section>
       )}

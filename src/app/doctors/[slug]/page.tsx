@@ -6,7 +6,6 @@ import { ArrowLeft } from "lucide-react";
 import { Breadcrumbs } from "@/components/layout/Breadcrumbs";
 import { AppointmentCTA } from "@/components/ui/AppointmentCTA";
 import { Button } from "@/components/ui/Button";
-import { Placeholder } from "@/components/ui/Placeholder";
 import { SectionHeading } from "@/components/ui/SectionHeading";
 import { SpecialityCard } from "@/components/cards/SpecialityCard";
 import { ClipReveal } from "@/components/motion/ClipReveal";
@@ -60,11 +59,13 @@ export default async function DoctorPage({ params }: PageProps<"/doctors/[slug]"
     worksFor: { "@type": "Hospital", name: site.name },
   };
 
-  const facts: [string, string | undefined][] = [
+  const facts: [string, string][] = [
     ["Qualifications", d.qualifications],
-    ["Designation", d.designation],
-    ["Speciality", d.speciality],
-    ["Experience", d.experience],
+    ...(d.designation ? ([["Designation", d.designation]] as [string, string][]) : []),
+    ...(d.speciality ? ([["Speciality", d.speciality]] as [string, string][]) : []),
+    ...(d.experience ? ([["Experience", d.experience]] as [string, string][]) : []),
+    ["Role", d.staff ? "Hospital Administration" : "Medical Specialist"],
+    ["Hospital", site.name],
   ];
 
   return (
@@ -127,36 +128,42 @@ export default async function DoctorPage({ params }: PageProps<"/doctors/[slug]"
         </div>
       </section>
 
-      <section className="mx-auto grid max-w-none lg:px-16 2xl:px-24 gap-12 px-5 py-16 lg:grid-cols-[1.4fr_1fr]">
-        <div className="space-y-12">
-          <Reveal>
-            <h2 className="text-2xl font-extrabold">Professional introduction</h2>
-            <div className="mt-4">
-              {d.bio ? <p className="text-lg text-ink-700">{d.bio}</p> : <Placeholder label="Professional introduction" />}
-            </div>
-          </Reveal>
-          <Reveal>
-            <h2 className="text-2xl font-extrabold">Areas of expertise</h2>
-            <div className="mt-4">
-              {d.expertise?.length ? (
-                <ul className="flex flex-wrap gap-2">
+      <section className="mx-auto grid max-w-none gap-12 px-5 py-16 lg:grid-cols-[1.4fr_1fr] lg:px-16 2xl:px-24">
+        {(d.bio || (d.expertise && d.expertise.length > 0)) ? (
+          <div className="space-y-12">
+            {d.bio && (
+              <Reveal>
+                <h2 className="text-2xl font-extrabold">Professional introduction</h2>
+                <p className="mt-4 text-lg text-ink-700">{d.bio}</p>
+              </Reveal>
+            )}
+            {d.expertise && d.expertise.length > 0 && (
+              <Reveal>
+                <h2 className="text-2xl font-extrabold">Areas of expertise</h2>
+                <ul className="mt-4 flex flex-wrap gap-2">
                   {d.expertise.map((e) => (
                     <li key={e} className="rounded-full bg-leaf-100 px-4 py-2 text-sm font-semibold">{e}</li>
                   ))}
                 </ul>
-              ) : (
-                <Placeholder label="Areas of expertise" />
-              )}
-            </div>
+              </Reveal>
+            )}
+          </div>
+        ) : (
+          <Reveal>
+            <h2 className="text-2xl font-extrabold">About {d.name}</h2>
+            <p className="mt-4 text-lg text-ink-700">
+              {d.name} ({d.qualifications}) is part of the team at {site.name}, {site.address.lines.at(-1)}.
+              {!d.staff && ` To consult or check OPD timings, call ${site.phone.display} or book an appointment online.`}
+            </p>
           </Reveal>
-        </div>
-        <Reveal as="aside" className="h-fit rounded-3xl bg-brand-50 p-6 shadow-card" >
-          <h2 className="text-xl font-extrabold">Experience &amp; credentials</h2>
+        )}
+        <Reveal as="aside" className="h-fit rounded-3xl bg-brand-50 p-6 shadow-card">
+          <h2 className="text-xl font-extrabold">Profile summary</h2>
           <dl className="mt-4 space-y-3">
             {facts.map(([k, v]) => (
               <div key={k} className="rounded-2xl bg-white p-4">
                 <dt className="text-sm text-ink-500">{k}</dt>
-                <dd className="font-semibold">{v ?? <span className="text-ink-500">[To be provided by hospital]</span>}</dd>
+                <dd className="font-semibold">{v}</dd>
               </div>
             ))}
           </dl>

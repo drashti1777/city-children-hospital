@@ -1,8 +1,9 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { PageHero } from "@/components/ui/PageHero";
-import { Placeholder } from "@/components/ui/Placeholder";
 import { AppointmentCTA } from "@/components/ui/AppointmentCTA";
+import { DoctorCard } from "@/components/cards/DoctorCard";
+import { Button } from "@/components/ui/Button";
 import { SpecialityDetail } from "@/components/sections/speciality/SpecialityDetail";
 import { doctors } from "@/data/doctors";
 import { specialities, getSpeciality } from "@/data/specialities";
@@ -49,15 +50,35 @@ export default async function SpecialityPage({ params }: PageProps<"/specialitie
     );
   }
 
+  const team = doctors.filter((d) => d.specialitySlugs?.includes(slug));
+
   return (
     <>
       <PageHero
         title={s.name}
         description={s.summary}
         crumbs={[{ label: "Our Specialities", href: "/specialities" }, { label: s.name }]}
+        image={s.image?.src}
+        imageAlt={s.image?.alt ?? s.name}
+        cta={{ label: "Book Appointment", href: `/appointment?speciality=${encodeURIComponent(s.name)}` }}
       />
-      <section className="mx-auto max-w-4xl space-y-4 px-5">
-        <Placeholder label="Department overview, conditions treated and doctors" />
+      {team.length > 0 && (
+        <section className="mx-auto max-w-none px-5 py-14 lg:px-16 2xl:px-24">
+          <h2 className="text-2xl font-extrabold text-ink-900">Department Specialists</h2>
+          <div className="mt-6 flex flex-wrap gap-6">
+            {team.map((d) => (
+              <div key={d.slug} className="w-full max-w-[17rem]">
+                <DoctorCard doctor={d} />
+              </div>
+            ))}
+          </div>
+        </section>
+      )}
+      <section className="mx-auto max-w-4xl space-y-4 px-5 py-12">
+        <p className="text-lg text-ink-700">
+          {s.name} is part of {site.name}, {site.address.full}. For consultation details or OPD timings, please call {site.phone.display}.
+        </p>
+        <Button href="/doctors" variant="outline">Meet Our Doctors</Button>
       </section>
       <AppointmentCTA />
     </>
