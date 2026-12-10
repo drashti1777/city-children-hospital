@@ -1,6 +1,7 @@
 "use client";
 
 import { useMemo, useRef, useState } from "react";
+import { SelectWrap } from "@/components/forms/SelectWrap";
 import { Search, SearchX } from "lucide-react";
 import { useGSAP } from "@gsap/react";
 import { DoctorCard } from "@/components/cards/DoctorCard";
@@ -89,11 +90,12 @@ export function DoctorDirectory({ doctors }: { doctors: Doctor[] }) {
         </div>
         <div>
           <label htmlFor="doctor-speciality" className="mb-1 block text-sm font-semibold">Speciality</label>
+          <SelectWrap>
           <select
             id="doctor-speciality"
             value={speciality}
             onChange={(e) => setSpeciality(e.target.value)}
-            className="w-full rounded-2xl border border-brand-200 bg-white px-4 py-3 outline-none focus:border-brand-500"
+            className="w-full appearance-none rounded-2xl border border-brand-200 bg-white bg-none py-3 pl-4 pr-11 outline-none focus:border-brand-500"
           >
             <option value={ALL}>All specialities</option>
             {options.named.map((s) => (
@@ -101,6 +103,7 @@ export function DoctorDirectory({ doctors }: { doctors: Doctor[] }) {
             ))}
             {options.hasUnspecified && <option value={UNSPECIFIED}>Not yet listed</option>}
           </select>
+          </SelectWrap>
         </div>
       </form>
 

@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect } from "react";
+import { SelectWrap } from "./SelectWrap";
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { appointmentSchema, formatPhoneInput, type AppointmentInput } from "@/lib/validators";
@@ -99,12 +100,12 @@ export function AppointmentForm() {
           <input id="childAge" className={inputClass} aria-invalid={!!errors.childAge} aria-describedby={err("childAge") ?? "childAge-hint"} {...register("childAge")} />
         </Field>
         <Field id="gender" label="Gender" required error={errors.gender?.message}>
-          <select id="gender" className={inputClass} aria-invalid={!!errors.gender} aria-describedby={err("gender")} {...register("gender")}>
+          <SelectWrap><select id="gender" className={`${inputClass} appearance-none bg-none pr-11`} aria-invalid={!!errors.gender} aria-describedby={err("gender")} {...register("gender")}>
             <option value="">Select gender</option>
             <option value="Male">Male</option>
             <option value="Female">Female</option>
             <option value="Other">Other</option>
-          </select>
+          </select></SelectWrap>
         </Field>
         <Field id="weight" label="Weight" required error={errors.weight?.message} hint="For example: 3.2 kg, 12 kg">
           <input id="weight" inputMode="decimal" className={inputClass} aria-invalid={!!errors.weight} aria-describedby={err("weight") ?? "weight-hint"} {...register("weight")} />
@@ -113,20 +114,20 @@ export function AppointmentForm() {
 
       <Group title="3. Appointment preferences">
         <Field id="speciality" label="Speciality" required error={errors.speciality?.message}>
-          <select id="speciality" className={inputClass} aria-invalid={!!errors.speciality} aria-describedby={err("speciality")} {...register("speciality")}>
+          <SelectWrap><select id="speciality" className={`${inputClass} appearance-none bg-none pr-11`} aria-invalid={!!errors.speciality} aria-describedby={err("speciality")} {...register("speciality")}>
             <option value="">Select a speciality</option>
             {specialities.map((s) => <option key={s.slug} value={s.name}>{s.name}</option>)}
             <option value="NICU / PICU">NICU / PICU</option>
             <option value="Vaccination">Vaccination</option>
             <option value="Counseling">Counseling</option>
             <option value="General Pediatrics">General Pediatrics</option>
-          </select>
+          </select></SelectWrap>
         </Field>
         <Field id="doctor" label="Doctor (optional)" hint="A preference only. The hospital confirms the doctor.">
-          <select id="doctor" className={inputClass} aria-describedby="doctor-hint" {...register("doctor")}>
+          <SelectWrap><select id="doctor" className={`${inputClass} appearance-none bg-none pr-11`} aria-describedby="doctor-hint" {...register("doctor")}>
             <option value="">No preference</option>
             {bookableDoctors.map((d) => <option key={d} value={d}>{d}</option>)}
-          </select>
+          </select></SelectWrap>
         </Field>
         <Field id="date" label="Preferred date" required error={errors.date?.message}>
           <input id="date" type="date" className={inputClass} aria-invalid={!!errors.date} aria-describedby={err("date")} {...register("date")} />

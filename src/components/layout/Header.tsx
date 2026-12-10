@@ -53,9 +53,9 @@ export function Header() {
             height={154}
             unoptimized
             priority
-            className="hidden h-9 w-auto min-w-0 sm:block lg:hidden xl:block xl:h-10"
+            className="h-6 w-auto min-w-0 max-w-[58vw] object-contain object-left min-[400px]:h-7 sm:h-9 lg:hidden xl:block xl:h-10"
           />
-          <span className="font-display text-sm font-extrabold leading-tight text-ink-900 sm:hidden lg:block lg:text-base xl:hidden">
+          <span className="hidden font-display text-base font-extrabold leading-tight text-ink-900 lg:block xl:hidden">
             City Children &amp;<br />Neonatal Hospital
           </span>
         </Link>
