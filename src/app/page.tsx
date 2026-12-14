@@ -97,7 +97,7 @@ export default function HomePage() {
               <img src="/assets/shapes/bg_p1.svg" alt="" />
             </span>
             <span className="nb-photo-clip">
-              <img src="/assets/departments/Pediatric-Newborn.png" alt="" />
+              <img src="/assets/departments/Pediatric-Newborn.webp" alt="" />
             </span>
             <span className="nb-photo-badge nb-badge-blue">
               <img src="/assets/shapes/ico_p1.svg" alt="" />
@@ -109,7 +109,7 @@ export default function HomePage() {
               <img src="/assets/shapes/bg_p2.svg" alt="" />
             </span>
             <span className="nb-photo-clip">
-              <img src="/assets/departments/Pediatric-ENT.png" alt="" />
+              <img src="/assets/departments/Pediatric-ENT.webp" alt="" />
             </span>
             <span className="nb-photo-badge nb-badge-pink">
               <img src="/assets/shapes/ico_p2.svg" alt="" />
@@ -121,7 +121,7 @@ export default function HomePage() {
               <img src="/assets/shapes/bg_p3.svg" alt="" />
             </span>
             <span className="nb-photo-clip">
-              <img src="/assets/departments/Pediatric-Dentistry.png" alt="" />
+              <img src="/assets/departments/Pediatric-Dentistry.webp" alt="" />
             </span>
             <span className="nb-photo-badge nb-badge-yellow">
               <img src="/assets/shapes/ico_p3.svg" alt="" />
@@ -133,7 +133,7 @@ export default function HomePage() {
               <img src="/assets/shapes/bg_p4.svg" alt="" />
             </span>
             <span className="nb-photo-clip">
-              <img src="/assets/departments/Pediatric-Dermatology.png" alt="" className="nb-crop4" />
+              <img src="/assets/departments/Pediatric-Dermatology.webp" alt="" className="nb-crop4" />
             </span>
           </div>
         </div>
@@ -147,7 +147,7 @@ export default function HomePage() {
         <div className="container h-about">
           <div className="h-about-media h-about-single" data-animate="left">
             <img
-              src="/assets/gallery/image01.jpg"
+              src="/assets/gallery/image01.webp"
               alt="Child-friendly waiting lounge at City Children & Neonatal Hospital"
               loading="lazy"
             />
@@ -156,7 +156,7 @@ export default function HomePage() {
           <div className="h-about-copy" data-animate="right">
             <img
               className="h-about-logo"
-              src="/assets/original/logo-title1.png"
+              src="/assets/original/logo-title1.webp"
               alt="City Children & Neonatal Hospital logo"
               width={96}
               height={96}

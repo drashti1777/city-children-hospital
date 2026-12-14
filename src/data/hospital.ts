@@ -63,17 +63,17 @@ export const HOSPITAL_STATS: StatItem[] = [
 
 export const FACILITIES: FacilityItem[] = [
   { title: 'O.P.D', image: '/assets/facilities/g5.webp', alt: 'O.P.D' },
-  { title: 'Indoor Checkup', image: '/assets/facilities/g1.png', alt: 'Indoor checkup' },
-  { title: 'Emergency Care', image: '/assets/facilities/g2.png', alt: 'Emergency care' },
-  { title: 'Operation Theatre', image: '/assets/facilities/g3.png', alt: 'Operation theatre' },
-  { title: 'Pharmacy', image: '/assets/facilities/g4.png', alt: 'Pharmacy' },
+  { title: 'Indoor Checkup', image: '/assets/facilities/g1.webp', alt: 'Indoor checkup' },
+  { title: 'Emergency Care', image: '/assets/facilities/g2.webp', alt: 'Emergency care' },
+  { title: 'Operation Theatre', image: '/assets/facilities/g3.webp', alt: 'Operation theatre' },
+  { title: 'Pharmacy', image: '/assets/facilities/g4.webp', alt: 'Pharmacy' },
 ];
 
 export const HOME_DEPARTMENTS: HomeDepartmentSlide[] = [
   {
     name: 'Neonatology',
     subtitle: 'Pediatric care',
-    image: '/assets/departments/Pediatric-Newborn.png',
+    image: '/assets/departments/Pediatric-Newborn.webp',
     alt: 'Pediatric Neonatology',
     href: '/services#neonatology',
     accent: 'blue',
@@ -81,7 +81,7 @@ export const HOME_DEPARTMENTS: HomeDepartmentSlide[] = [
   {
     name: 'Dentistry',
     subtitle: 'Pediatric care',
-    image: '/assets/departments/Pediatric-Dentistry.png',
+    image: '/assets/departments/Pediatric-Dentistry.webp',
     alt: 'Pediatric Dentistry',
     href: '/services',
     accent: 'pink',
@@ -89,7 +89,7 @@ export const HOME_DEPARTMENTS: HomeDepartmentSlide[] = [
   {
     name: 'Dermatology',
     subtitle: 'Pediatric care',
-    image: '/assets/departments/Pediatric-Dermatology.png',
+    image: '/assets/departments/Pediatric-Dermatology.webp',
     alt: 'Pediatric Dermatology',
     href: '/services',
     accent: 'yellow',
@@ -97,7 +97,7 @@ export const HOME_DEPARTMENTS: HomeDepartmentSlide[] = [
   {
     name: 'ENT',
     subtitle: 'Pediatric care',
-    image: '/assets/departments/Pediatric-ENT.png',
+    image: '/assets/departments/Pediatric-ENT.webp',
     alt: 'Pediatric ENT',
     href: '/services#ent',
     accent: 'lav',
@@ -105,7 +105,7 @@ export const HOME_DEPARTMENTS: HomeDepartmentSlide[] = [
   {
     name: 'Ophthalmology',
     subtitle: 'Pediatric care',
-    image: '/assets/departments/Pediatric-Ophthalmology.png',
+    image: '/assets/departments/Pediatric-Ophthalmology.webp',
     alt: 'Pediatric Ophthalmology',
     href: '/services',
     accent: 'blue',
@@ -113,7 +113,7 @@ export const HOME_DEPARTMENTS: HomeDepartmentSlide[] = [
   {
     name: 'Orthopedic',
     subtitle: 'Pediatric care',
-    image: '/assets/departments/Pediatric-Orthopedic.png',
+    image: '/assets/departments/Pediatric-Orthopedic.webp',
     alt: 'Pediatric Orthopedic',
     href: '/services',
     accent: 'pink',
@@ -121,7 +121,7 @@ export const HOME_DEPARTMENTS: HomeDepartmentSlide[] = [
   {
     name: 'Surgeon',
     subtitle: 'Pediatric care',
-    image: '/assets/departments/Pediatric-Surgeon.png',
+    image: '/assets/departments/Pediatric-Surgeon.webp',
     alt: 'Pediatric Surgeon',
     href: '/services#surgery',
     accent: 'yellow',
@@ -129,7 +129,7 @@ export const HOME_DEPARTMENTS: HomeDepartmentSlide[] = [
   {
     name: 'Psychology',
     subtitle: 'Pediatric care',
-    image: '/assets/departments/Pediatric-Psychology.png',
+    image: '/assets/departments/Pediatric-Psychology.webp',
     alt: 'Pediatric (Child) Psychology',
     href: '/services#psychology',
     accent: 'lav',
@@ -137,7 +137,7 @@ export const HOME_DEPARTMENTS: HomeDepartmentSlide[] = [
   {
     name: 'Nutrition',
     subtitle: 'Pediatric care',
-    image: '/assets/departments/Pediatric-Nutrition.png',
+    image: '/assets/departments/Pediatric-Nutrition.webp',
     alt: 'Pediatric Nutrition',
     href: '/services',
     accent: 'blue',
@@ -145,7 +145,7 @@ export const HOME_DEPARTMENTS: HomeDepartmentSlide[] = [
   {
     name: 'Clinical Laboratory',
     subtitle: 'Pediatric care',
-    image: '/assets/departments/Pediatric-Laboratory.png',
+    image: '/assets/departments/Pediatric-Laboratory.webp',
     alt: 'Pediatric Clinical Laboratory',
     href: '/services',
     accent: 'pink',
@@ -153,7 +153,7 @@ export const HOME_DEPARTMENTS: HomeDepartmentSlide[] = [
   {
     name: 'Homeopathy',
     subtitle: 'Pediatric care',
-    image: '/assets/departments/Pediatric-Homeopathy.png',
+    image: '/assets/departments/Pediatric-Homeopathy.webp',
     alt: 'Pediatric Homeopathy',
     href: '/services',
     accent: 'yellow',
@@ -161,7 +161,7 @@ export const HOME_DEPARTMENTS: HomeDepartmentSlide[] = [
   {
     name: 'Ayurvedic',
     subtitle: 'Pediatric care',
-    image: '/assets/departments/Pediatric-Ayurvedic.png',
+    image: '/assets/departments/Pediatric-Ayurvedic.webp',
     alt: 'Pediatric Ayurvedic',
     href: '/services',
     accent: 'lav',

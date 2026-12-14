@@ -31,7 +31,7 @@ export const DOCTORS: DoctorProfile[] = [
     badge: 'Dermatology',
     description:
       'Pediatric Dermatology specialist for newborn rashes, allergies, eczema, and gentle skin care.',
-    image: '/assets/doctors/t5.jpg',
+    image: '/assets/doctors/t5.webp',
     alt: 'Dr. Prahlad Vaghasia — Pediatric Dermatology',
     department: 'subspecialty',
     chips: ['Specialty OPD', 'By Appointment'],
@@ -125,7 +125,7 @@ export const ABOUT_TEAM_MEMBERS: AboutTeamMember[] = [
     tag: 'Dermatology',
     name: 'Dr. Prahlad Vaghasia',
     role: '(M.B.B.S, D.D.V)',
-    image: '/assets/doctors/t5.jpg',
+    image: '/assets/doctors/t5.webp',
     alt: 'Dr. Prahlad Vaghasia',
     href: '/appointment?doctor=Dr.%20Prahlad%20Vaghasia',
     ctaLabel: 'Book Visit →',

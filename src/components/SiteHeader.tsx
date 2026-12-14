@@ -249,7 +249,7 @@ export function SiteHeader() {
         <div className="container navbar">
           <Link href="/" className="brand" aria-label="City Children & Neonatal Hospital Home">
             <img
-              src="/assets/logo.png"
+              src="/assets/logo.webp"
               alt="City Children & Neonatal Hospital Logo"
               className="brand-logo-img"
             />

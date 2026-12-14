@@ -8,7 +8,7 @@ export function SiteFooter() {
       <img className="nbf-doodle nbf-bunny" src="/assets/shapes/bunny.svg" alt="" aria-hidden="true" />
       <img
         className="nbf-doodle nbf-flower"
-        src="/assets/shapes/flower-yellow.png"
+        src="/assets/shapes/flower-yellow.webp"
         alt=""
         aria-hidden="true"
       />
@@ -92,7 +92,7 @@ export function SiteFooter() {
           <div className="nbf-col nbf-qr-col">
             <div className="nbf-qr">
               <img
-                src="/assets/original/frame.png?v=9"
+                src="/assets/original/frame.webp?v=9"
                 alt="Scan QR Code for City Children & Neonatal Hospital"
                 loading="lazy"
               />

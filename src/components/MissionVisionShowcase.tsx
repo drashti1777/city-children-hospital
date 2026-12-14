@@ -114,18 +114,18 @@ export function MissionVisionShowcase() {
       </div>
 
       <div className="nb-mv-right" data-mv-stage={activeTab}>
-        <img className="nb-mv-flower" src="/assets/shapes/flower-yellow.png" alt="" aria-hidden="true" />
+        <img className="nb-mv-flower" src="/assets/shapes/flower-yellow.webp" alt="" aria-hidden="true" />
         <div className="nb-mv-frame">
           <img
             className={`nb-mv-img${activeTab === 'mission' ? ' is-active' : ''}`}
-            src="/assets/about/our-mission.jpg"
+            src="/assets/about/our-mission.webp"
             alt="Our Mission — City Children & Neonatal Hospital"
             data-mv-img="mission"
             loading="lazy"
           />
           <img
             className={`nb-mv-img${activeTab === 'vision' ? ' is-active' : ''}`}
-            src="/assets/about/our-vision.jpg"
+            src="/assets/about/our-vision.webp"
             alt="Our Vision — City Children & Neonatal Hospital"
             data-mv-img="vision"
             loading="lazy"

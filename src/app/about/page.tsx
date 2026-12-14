@@ -27,7 +27,7 @@ export default function AboutPage() {
         <div className="container h-about">
           <div className="h-about-media h-about-single" data-animate="left">
             <img
-              src="/assets/about/image08.jpg"
+              src="/assets/about/image08.webp"
               alt="City Children & Neonatal Hospital"
               loading="lazy"
             />
@@ -36,7 +36,7 @@ export default function AboutPage() {
           <div className="h-about-copy" data-animate="right">
             <img
               className="h-about-logo"
-              src="/assets/original/logo-title1.png"
+              src="/assets/original/logo-title1.webp"
               alt="City Children & Neonatal Hospital logo"
               width={80}
               height={80}

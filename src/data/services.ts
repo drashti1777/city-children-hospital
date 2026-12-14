@@ -8,7 +8,7 @@ export const TREATMENT_DEPARTMENTS: TreatmentDepartment[] = [
     title: 'Pediatric Neonatology',
     description:
       'Level III NICU, premature newborn intensive care, phototherapy, and continuous neonatal monitoring.',
-    image: '/assets/departments/Pediatric-Newborn.png',
+    image: '/assets/departments/Pediatric-Newborn.webp',
     alt: 'Pediatric Neonatology and Newborn Care',
     category: 'medical',
     ctaLabel: 'Book Visit',
@@ -21,7 +21,7 @@ export const TREATMENT_DEPARTMENTS: TreatmentDepartment[] = [
     title: 'Pediatric Dentistry',
     description:
       'Gentle milk-tooth care, cavity prevention, painless dental treatments, and habit counseling for kids.',
-    image: '/assets/departments/Pediatric-Dentistry.png',
+    image: '/assets/departments/Pediatric-Dentistry.webp',
     alt: 'Pediatric Dentistry Care',
     category: 'surgical',
     ctaLabel: 'Book Visit',
@@ -34,7 +34,7 @@ export const TREATMENT_DEPARTMENTS: TreatmentDepartment[] = [
     title: 'Pediatric Dermatology',
     description:
       'Newborn rashes, pediatric eczema, allergies, skin infections, and hair/nail care led by Dr. Prahlad Vaghasia.',
-    image: '/assets/departments/Pediatric-Dermatology.png',
+    image: '/assets/departments/Pediatric-Dermatology.webp',
     alt: 'Pediatric Dermatology Skin Care',
     category: 'medical',
     ctaLabel: 'Book Visit',
@@ -47,7 +47,7 @@ export const TREATMENT_DEPARTMENTS: TreatmentDepartment[] = [
     title: 'Pediatric Clinical Laboratory',
     description:
       'Child-friendly blood sampling, rapid infection panels, newborn screening, and accurate diagnostics.',
-    image: '/assets/departments/Pediatric-Laboratory.png',
+    image: '/assets/departments/Pediatric-Laboratory.webp',
     alt: 'Pediatric Clinical Laboratory Diagnostics',
     category: 'holistic',
     ctaLabel: 'Book Test',
@@ -60,7 +60,7 @@ export const TREATMENT_DEPARTMENTS: TreatmentDepartment[] = [
     title: 'Pediatric Homeopathy',
     description:
       'Gentle natural remedies for recurring allergies, immunity, asthma, and skin care by B.H.M.S specialists.',
-    image: '/assets/departments/Pediatric-Homeopathy.png',
+    image: '/assets/departments/Pediatric-Homeopathy.webp',
     alt: 'Pediatric Homeopathy Care',
     category: 'holistic',
     ctaLabel: 'Book Visit',
@@ -73,7 +73,7 @@ export const TREATMENT_DEPARTMENTS: TreatmentDepartment[] = [
     title: 'Pediatric Ayurvedic',
     description:
       'Suvarnaprashan immunity boosters and traditional child-safe Ayurvedic wellness support.',
-    image: '/assets/departments/Pediatric-Ayurvedic.png',
+    image: '/assets/departments/Pediatric-Ayurvedic.webp',
     alt: 'Pediatric Ayurvedic Immunity Support',
     category: 'holistic',
     ctaLabel: 'Book Visit',
@@ -86,7 +86,7 @@ export const TREATMENT_DEPARTMENTS: TreatmentDepartment[] = [
     title: 'Pediatric Ophthalmology',
     description:
       'Early vision screening, squint evaluation, ROP checks for newborns, and childhood eye care.',
-    image: '/assets/departments/Pediatric-Ophthalmology.png',
+    image: '/assets/departments/Pediatric-Ophthalmology.webp',
     alt: 'Pediatric Ophthalmology Eye Screening',
     category: 'surgical',
     ctaLabel: 'Book Visit',
@@ -99,7 +99,7 @@ export const TREATMENT_DEPARTMENTS: TreatmentDepartment[] = [
     title: 'Pediatric Nutrition',
     description:
       'Infant weaning charts, picky-eater diet plans, weight gain support, and balanced child nutrition.',
-    image: '/assets/departments/Pediatric-Nutrition.png',
+    image: '/assets/departments/Pediatric-Nutrition.webp',
     alt: 'Pediatric Nutrition and Child Growth',
     category: 'medical',
     ctaLabel: 'Book Visit',
@@ -113,7 +113,7 @@ export const TREATMENT_DEPARTMENTS: TreatmentDepartment[] = [
     title: 'Pediatric ENT',
     description:
       'Ear infections, tonsils & adenoids, sinus care, and hearing checks with Dr. Krupa Vora (M.S. ENT).',
-    image: '/assets/departments/Pediatric-ENT.png',
+    image: '/assets/departments/Pediatric-ENT.webp',
     alt: 'Pediatric ENT Care',
     category: 'surgical',
     ctaLabel: 'Book Visit',
@@ -127,7 +127,7 @@ export const TREATMENT_DEPARTMENTS: TreatmentDepartment[] = [
     title: 'Pediatric Surgeon',
     description:
       'Safe neonatal & pediatric surgeries inside our dedicated child-friendly Operation Theatre.',
-    image: '/assets/departments/Pediatric-Surgeon.png',
+    image: '/assets/departments/Pediatric-Surgeon.webp',
     alt: 'Pediatric Surgery and Operation Theatre',
     category: 'surgical',
     ctaLabel: 'Book Consultation',
@@ -141,7 +141,7 @@ export const TREATMENT_DEPARTMENTS: TreatmentDepartment[] = [
     title: 'Pediatric (Child) Psychology',
     description:
       'Behavioral counseling, learning & speech support, school stress guidance, and developmental care.',
-    image: '/assets/departments/Pediatric-Psychology.png',
+    image: '/assets/departments/Pediatric-Psychology.webp',
     alt: 'Pediatric Child Psychology and Counseling',
     category: 'holistic',
     ctaLabel: 'Book Session',
@@ -154,7 +154,7 @@ export const TREATMENT_DEPARTMENTS: TreatmentDepartment[] = [
     title: 'Pediatric Orthopedic',
     description:
       'Growing-bone care, pediatric fracture treatment, posture & gait correction, and sports injuries.',
-    image: '/assets/departments/Pediatric-Orthopedic.png',
+    image: '/assets/departments/Pediatric-Orthopedic.webp',
     alt: 'Pediatric Orthopedic Bone and Joint Care',
     category: 'surgical',
     ctaLabel: 'Book Visit',

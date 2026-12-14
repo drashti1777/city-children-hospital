@@ -4600,7 +4600,7 @@ body.home-v2 {
   content: "";
   position: absolute;
   inset: 0;
-  background: url("/assets/shapes/cloud-wave.png") bottom center / 100% 100% no-repeat;
+  background: url("/assets/shapes/cloud-wave.webp") bottom center / 100% 100% no-repeat;
   transform: scaleY(-1);
 }
 
@@ -5149,8 +5149,8 @@ body.home-v2 {
   pointer-events: none;
   background: var(--n-lav);
   opacity: 0.78;
-  -webkit-mask: url("/assets/shapes/cloud-wave.png") center bottom / 112% 100% no-repeat;
-  mask: url("/assets/shapes/cloud-wave.png") center bottom / 112% 100% no-repeat;
+  -webkit-mask: url("/assets/shapes/cloud-wave.webp") center bottom / 112% 100% no-repeat;
+  mask: url("/assets/shapes/cloud-wave.webp") center bottom / 112% 100% no-repeat;
 }
 
 .nb-stats-cloud-white {
@@ -5161,7 +5161,7 @@ body.home-v2 {
   height: 69px;
   z-index: 4;
   pointer-events: none;
-  background: url("/assets/shapes/cloud-wave.png") bottom center / 100% 100% no-repeat;
+  background: url("/assets/shapes/cloud-wave.webp") bottom center / 100% 100% no-repeat;
   filter: drop-shadow(-1px -6px 7px rgba(0, 0, 0, 0.04));
 }
 
@@ -5180,7 +5180,7 @@ body.home-v2 {
   width: 165px;
   height: 165px;
   border-radius: 0;
-  background: url("/assets/shapes/flower-yellow.png") center / contain no-repeat;
+  background: url("/assets/shapes/flower-yellow.webp") center / contain no-repeat;
   opacity: 1;
   -webkit-mask: none;
   mask: none;
@@ -5812,7 +5812,7 @@ body.home-v2 {
   right: -26px;
   width: 92px;
   height: 92px;
-  background: url("/assets/shapes/flower-yellow.png") center / contain no-repeat;
+  background: url("/assets/shapes/flower-yellow.webp") center / contain no-repeat;
   transform: rotate(18deg);
   z-index: 2;
   pointer-events: none;
@@ -6185,7 +6185,7 @@ body.home-v2 {
 .nb-stats-cloud-white {
   height: 136px;
   background:
-    url("/assets/shapes/cloud-wave.png") top center / 100% 96px no-repeat,
+    url("/assets/shapes/cloud-wave.webp") top center / 100% 96px no-repeat,
     linear-gradient(#ffffff, #ffffff) bottom center / 100% 42px no-repeat;
 }
 
@@ -6193,7 +6193,7 @@ body.home-v2 {
   .nb-stats-cloud-white {
     height: 80px;
     background:
-      url("/assets/shapes/cloud-wave.png") top center / cover no-repeat,
+      url("/assets/shapes/cloud-wave.webp") top center / cover no-repeat,
       linear-gradient(#ffffff, #ffffff) bottom center / 100% 32px no-repeat;
   }
 }
