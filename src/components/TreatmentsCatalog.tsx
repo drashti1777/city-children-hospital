@@ -4,6 +4,7 @@ import Link from 'next/link';
 import { useMemo, useState } from 'react';
 import { TREATMENT_DEPARTMENTS } from '@/data/services';
 import type { TreatmentCategory, TreatmentDepartment } from '@/types/hospital';
+import { ArrowRightIcon } from './ArrowRightIcon';
 
 type FilterCat = 'all' | TreatmentCategory;
 
@@ -178,7 +179,7 @@ export function TreatmentsCatalog() {
               <Link href={dept.href} className="nb-treat-cta">
                 <span>{dept.ctaLabel}</span>
                 <span className="nb-treat-arrow" aria-hidden="true">
-                  &rarr;
+                  <ArrowRightIcon />
                 </span>
               </Link>
             </div>

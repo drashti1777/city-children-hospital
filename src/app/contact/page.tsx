@@ -1,4 +1,5 @@
 import type { Metadata } from 'next';
+import { ArrowRightIcon } from '@/components/ArrowRightIcon';
 import { ContactForm } from '@/components/ContactForm';
 import { SubpageHero } from '@/components/SubpageHero';
 import { HOSPITAL_INFO } from '@/data/hospital';
@@ -48,7 +49,7 @@ export default function ContactPage() {
                 rel="noopener noreferrer"
                 className="nb-cinfo-link"
               >
-                Open Google Maps &rarr;
+                Open Google Maps <ArrowRightIcon size={15} />
               </a>
             </article>
 
@@ -80,7 +81,7 @@ export default function ContactPage() {
                 Mon&ndash;Sat support
               </p>
               <a href={HOSPITAL_INFO.phoneHref} className="nb-cinfo-link">
-                Call Now &rarr;
+                Call Now <ArrowRightIcon size={15} />
               </a>
             </article>
 
@@ -112,7 +113,7 @@ export default function ContactPage() {
                 Round-the-clock care
               </p>
               <a href={HOSPITAL_INFO.emergencyHref} className="nb-cinfo-link">
-                Call Emergency &rarr;
+                Call Emergency <ArrowRightIcon size={15} />
               </a>
             </article>
 
@@ -145,7 +146,7 @@ export default function ContactPage() {
                 Quick desk response
               </p>
               <a href={`mailto:${HOSPITAL_INFO.email}`} className="nb-cinfo-link">
-                Send Email &rarr;
+                Send Email <ArrowRightIcon size={15} />
               </a>
             </article>
           </div>
@@ -172,7 +173,7 @@ export default function ContactPage() {
                   rel="noopener noreferrer"
                   className="nb-cinfo-link"
                 >
-                  Open Google Maps &rarr;
+                  Open Google Maps <ArrowRightIcon size={15} />
                 </a>
               </div>
               <div className="nb-contact-map-frame">

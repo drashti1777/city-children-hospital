@@ -1,5 +1,6 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
+import { ArrowRightIcon } from '@/components/ArrowRightIcon';
 import { FacilitiesSection } from '@/components/FacilitiesSection';
 import { MissionVisionShowcase } from '@/components/MissionVisionShowcase';
 import { ScallopButton } from '@/components/ScallopButton';
@@ -127,7 +128,7 @@ export default function AboutPage() {
                 <h3>{member.name}</h3>
                 <p>{member.role}</p>
                 <Link href={member.href} className="nb-team-link">
-                  {member.ctaLabel}
+                  {member.ctaLabel} <ArrowRightIcon size={15} />
                 </Link>
               </article>
             ))}

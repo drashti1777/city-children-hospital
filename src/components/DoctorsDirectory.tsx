@@ -4,6 +4,7 @@ import Link from 'next/link';
 import { useMemo, useState } from 'react';
 import { DOCTORS } from '@/data/doctors';
 import type { DoctorDepartmentFilter } from '@/types/hospital';
+import { ArrowRightIcon } from './ArrowRightIcon';
 import { ScallopButton } from './ScallopButton';
 
 type DoctorFilter = 'all' | DoctorDepartmentFilter;
@@ -93,7 +94,7 @@ export function DoctorsDirectory() {
               <Link href={doc.appointmentHref} className="nb-doc-cta">
                 <span>Book Appointment</span>
                 <span className="nb-doc-arrow" aria-hidden="true">
-                  &rarr;
+                  <ArrowRightIcon />
                 </span>
               </Link>
             </div>
@@ -118,7 +119,15 @@ export function DoctorsDirectory() {
               at City Children &amp; Neonatal Hospital.
             </p>
           </div>
-          <ScallopButton href="/contact" className="nb-admin-btn" label="Contact Desk →" />
+          <ScallopButton
+            href="/contact"
+            className="nb-admin-btn"
+            label={
+              <>
+                Contact Desk <ArrowRightIcon size={16} />
+              </>
+            }
+          />
         </article>
       )}
     </>

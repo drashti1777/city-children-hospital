@@ -1,6 +1,7 @@
 import type { Metadata } from 'next';
 import { Suspense } from 'react';
 import { AppointmentForm } from '@/components/AppointmentForm';
+import { ArrowRightIcon } from '@/components/ArrowRightIcon';
 import { SubpageHero } from '@/components/SubpageHero';
 import { HOSPITAL_INFO } from '@/data/hospital';
 
@@ -61,7 +62,7 @@ export default function AppointmentPage() {
               <h2>24*7 Emergency Care</h2>
               <p>Pediatric &amp; Neonatal Emergency Care with Ambulance Support.</p>
               <a href={HOSPITAL_INFO.emergencyHref} className="nb-cinfo-link">
-                Call {HOSPITAL_INFO.emergencyShort} &rarr;
+                Call {HOSPITAL_INFO.emergencyShort} <ArrowRightIcon size={15} />
               </a>
             </article>
 
@@ -94,7 +95,7 @@ export default function AppointmentPage() {
                 rel="noopener noreferrer"
                 className="nb-cinfo-link"
               >
-                Open Google Maps &rarr;
+                Open Google Maps <ArrowRightIcon size={15} />
               </a>
             </article>
           </div>

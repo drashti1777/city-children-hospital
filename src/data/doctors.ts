@@ -83,7 +83,7 @@ export const ABOUT_TEAM_MEMBERS: AboutTeamMember[] = [
     image: '/assets/doctors/t33.webp',
     alt: 'Dr. Hinal Patel',
     href: '/appointment?doctor=Dr.%20Hinal%20Patel',
-    ctaLabel: 'Book Visit →',
+    ctaLabel: 'Book Visit',
   },
   {
     tag: 'Homeopathy',
@@ -92,7 +92,7 @@ export const ABOUT_TEAM_MEMBERS: AboutTeamMember[] = [
     image: '/assets/doctors/t3.webp',
     alt: 'Dr. Taukir Kasmani',
     href: '/appointment?doctor=Dr.%20Taukir%20Kasmani',
-    ctaLabel: 'Book Visit →',
+    ctaLabel: 'Book Visit',
   },
   {
     tag: 'Homeopathy',
@@ -101,7 +101,7 @@ export const ABOUT_TEAM_MEMBERS: AboutTeamMember[] = [
     image: '/assets/doctors/t4.webp',
     alt: 'Dr. Ruddip Hirpara',
     href: '/appointment?doctor=Dr.%20Ruddip%20Hirpara',
-    ctaLabel: 'Book Visit →',
+    ctaLabel: 'Book Visit',
   },
   {
     tag: 'ENT Surgeon',
@@ -110,7 +110,7 @@ export const ABOUT_TEAM_MEMBERS: AboutTeamMember[] = [
     image: '/assets/doctors/t1.webp',
     alt: 'Dr. Krupa Vora',
     href: '/appointment?doctor=Dr.%20Krupa%20Vora',
-    ctaLabel: 'Book Visit →',
+    ctaLabel: 'Book Visit',
   },
   {
     tag: 'Pediatrics & NICU',
@@ -119,7 +119,7 @@ export const ABOUT_TEAM_MEMBERS: AboutTeamMember[] = [
     image: '/assets/doctors/t2.webp',
     alt: 'Dr. Pratik Vora',
     href: '/appointment?doctor=Dr.%20Pratik%20Vora',
-    ctaLabel: 'Book Visit →',
+    ctaLabel: 'Book Visit',
   },
   {
     tag: 'Dermatology',
@@ -128,7 +128,7 @@ export const ABOUT_TEAM_MEMBERS: AboutTeamMember[] = [
     image: '/assets/doctors/t5.webp',
     alt: 'Dr. Prahlad Vaghasia',
     href: '/appointment?doctor=Dr.%20Prahlad%20Vaghasia',
-    ctaLabel: 'Book Visit →',
+    ctaLabel: 'Book Visit',
   },
   {
     tag: 'Administration',
@@ -137,7 +137,7 @@ export const ABOUT_TEAM_MEMBERS: AboutTeamMember[] = [
     image: '/assets/doctors/t6.webp',
     alt: 'Mr. Shaileshbhai Gauswami',
     href: '/contact',
-    ctaLabel: 'Contact Desk →',
+    ctaLabel: 'Contact Desk',
   },
 ];
 
